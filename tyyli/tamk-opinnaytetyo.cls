@@ -1,0 +1,691 @@
+%% tamk-opinnaytetyo.cls
+%% TAMKin opinnäytetyöpohja LaTeXille (LuaLaTeX + biber).
+%% Ulkoasu vastaa TAMKin Word-pohjaa 2024_raporttipohja_300925.docx ja
+%% Kirjallisen raportoinnin opasta (osat A–G).
+%%
+%% Tätä tiedostoa ei tarvitse muokata opinnäytettä kirjoitettaessa.
+%% Käyttöohje: README.md.
+\NeedsTeXFormat{LaTeX2e}[2024/06/01]
+\ProvidesClass{tamk-opinnaytetyo}[2026/12/02 v1.0 TAMKin opinnaytetyopohja]
+
+% ---------------------------------------------------------------------------
+% Optiot
+%   desimaalipiste   \num, \qty ja S-sarakkeet desimaalipisteellä (oletus: pilkku)
+%   tumma            vaalea teksti tummalla pohjalla (vain luonnoksiin)
+% ---------------------------------------------------------------------------
+\newif\iftamk@desimaalipiste
+\DeclareOption{desimaalipiste}{\tamk@desimaalipistetrue}
+\newif\iftamk@tumma
+\DeclareOption{tumma}{\tamk@tummatrue}
+\DeclareOption*{\ClassWarningNoLine{tamk-opinnaytetyo}%
+  {Tuntematon optio '\CurrentOption' ohitetaan}}
+\ProcessOptions\relax
+
+\LoadClass[12pt,a4paper,oneside]{report}
+
+\RequirePackage{iftex}
+\RequireLuaTeX
+
+% ---------------------------------------------------------------------------
+% Mitat. Word: "yksi riviväli" Arialilla = 1,15 x 12 pt = 13,8 pt,
+% riviväli 1,5 = 20,7 pt. Tyhjä rivi kappaleiden välissä = 20,7 pt.
+% ---------------------------------------------------------------------------
+\newlength\tamk@yksirivi \setlength\tamk@yksirivi{13.8pt}
+\newlength\tamk@rivi     \setlength\tamk@rivi{20.7pt}
+\newlength\tamk@viivanpituus \setlength\tamk@viivanpituus{13.6cm}
+
+% ---------------------------------------------------------------------------
+% Kieli ja fontit
+% ---------------------------------------------------------------------------
+\RequirePackage[finnish]{babel}
+\RequirePackage{amsmath}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+
+\IfFontExistsTF{Arial}
+  {\setmainfont{Arial}[BoldFont=Arial Bold,ItalicFont=Arial Italic,
+     BoldItalicFont=Arial Bold Italic]%
+   \setsansfont{Arial}[BoldFont=Arial Bold,ItalicFont=Arial Italic,
+     BoldItalicFont=Arial Bold Italic]}
+  {\IfFontExistsTF{Liberation Sans}
+    {\ClassWarningNoLine{tamk-opinnaytetyo}{Arial puuttuu, kaytetaan Liberation Sans -fonttia}%
+     \setmainfont{Liberation Sans}\setsansfont{Liberation Sans}}
+    {\ClassWarningNoLine{tamk-opinnaytetyo}{Arial puuttuu, kaytetaan TeX Gyre Heros -fonttia}%
+     \setmainfont{TeX Gyre Heros}\setsansfont{TeX Gyre Heros}}}
+\IfFontExistsTF{Consolas}
+  {\setmonofont{Consolas}[Scale=MatchLowercase]}
+  {\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]}{}}
+\IfFontExistsTF{Cambria Math}
+  {\setmathfont{Cambria Math}}
+  {\setmathfont{Latin Modern Math}}
+
+% Peruskoko 12 pt; kaavojen ylä- ja alapuolelle yksi tyhjä rivi (opas G).
+\renewcommand\normalsize{%
+  \@setfontsize\normalsize{12}{13.8}%
+  \abovedisplayskip 20.7\p@ \@plus2\p@ \@minus2\p@
+  \abovedisplayshortskip \abovedisplayskip
+  \belowdisplayskip \abovedisplayskip
+  \belowdisplayshortskip \abovedisplayskip
+  \let\@listi\@listI}
+\normalsize
+
+\RequirePackage{setspace}
+\setstretch{1.5}
+
+% ---------------------------------------------------------------------------
+% Sivu: A4, vasen 4 cm, muut 2 cm, ylätunniste 1 cm ylälaidasta
+% ---------------------------------------------------------------------------
+\RequirePackage[a4paper,left=4cm,right=2cm,top=2cm,bottom=2cm,
+  headheight=14pt,headsep=12.7pt,footskip=0.9cm]{geometry}
+\setlength\topskip{10.9pt}
+\setlength\parindent{\z@}
+\setlength\parskip{\tamk@rivi}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\emergencystretch=1.5em
+
+\RequirePackage{xcolor}
+\iftamk@tumma
+  % Tumma luonnostila: vaalea teksti tummanharmaalla pohjalla.
+  \definecolor{tamkpohja}{HTML}{1E1E1E}
+  \definecolor{tamkperus}{HTML}{E8E8E8}
+  \definecolor{tamkviola}{HTML}{C9A2FF}
+  \definecolor{tamkteksti}{HTML}{E8E8E8}
+  \definecolor{tamkkoodi}{HTML}{2B2B2B}
+  \colorlet{tamkkoodiharmaa}{white!55!black}
+  \colorlet{tamkkoodijono}{white!75!black}
+  \colorlet{tamkkoodinumero}{white!50!black}
+  \pagecolor{tamkpohja}
+  \color{tamkperus}
+\else
+  \definecolor{tamkviola}{HTML}{4E008E}
+  \definecolor{tamkteksti}{HTML}{171717}
+  \definecolor{tamkkoodi}{HTML}{F3F3F3}
+  \colorlet{tamkkoodiharmaa}{black!60}
+  \colorlet{tamkkoodijono}{black!75}
+  \colorlet{tamkkoodinumero}{black!50}
+\fi
+
+\RequirePackage{graphicx}
+\graphicspath{{kuvat/}}
+\RequirePackage{eso-pic}
+\RequirePackage{pict2e}
+\RequirePackage{refcount}
+\setrefcountdefault{0}
+\RequirePackage{lastpage}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{ragged2e}
+
+% ---------------------------------------------------------------------------
+% Metatiedot
+% ---------------------------------------------------------------------------
+\def\tamk@otsikko{Opinnäytetyön nimi}
+\let\tamk@alaotsikko\@empty
+\def\tamk@title{Title of Thesis}
+\let\tamk@subtitle\@empty
+\let\tamk@tekijat\@empty
+\def\tamk@tutkintoohjelma{Tutkinto-ohjelman nimi}
+\let\tamk@suuntautuminen\@empty
+\def\tamk@degreeprogramme{Name of the Degree Programme}
+\let\tamk@programmeoption\@empty
+\let\tamk@asiasanat\@empty
+\let\tamk@keywords\@empty
+\edef\tamk@kk{\the\month}
+\edef\tamk@vuosi{\the\year}
+
+\newcommand\otsikko[1]{\gdef\tamk@otsikko{#1}}
+\newcommand\alaotsikko[1]{\gdef\tamk@alaotsikko{#1}}
+\newcommand\englanninotsikko[1]{\gdef\tamk@title{#1}}
+\newcommand\englanninalaotsikko[1]{\gdef\tamk@subtitle{#1}}
+\let\tamk@tekijatpdf\@empty
+\newcommand\tekija[2]{%
+  \g@addto@macro\tamk@tekijat{\do{#1}{#2}}%
+  \ifx\tamk@tekijatpdf\@empty
+    \gdef\tamk@tekijatpdf{#1 #2}%
+  \else
+    \g@addto@macro\tamk@tekijatpdf{, #1 #2}%
+  \fi}
+\newcommand\tutkintoohjelma[1]{\gdef\tamk@tutkintoohjelma{#1}}
+\newcommand\suuntautuminen[1]{\gdef\tamk@suuntautuminen{#1}}
+\newcommand\degreeprogramme[1]{\gdef\tamk@degreeprogramme{#1}}
+\newcommand\programmeoption[1]{\gdef\tamk@programmeoption{#1}}
+\newcommand\asiasanat[1]{\gdef\tamk@asiasanat{#1}}
+\newcommand\keywords[1]{\gdef\tamk@keywords{#1}}
+\newcommand\pvm[2]{\gdef\tamk@kk{#1}\gdef\tamk@vuosi{#2}}
+
+\newcommand\tamk@kuukausi{\ifcase\tamk@kk\or
+  Tammikuu\or Helmikuu\or Maaliskuu\or Huhtikuu\or Toukokuu\or Kesäkuu\or
+  Heinäkuu\or Elokuu\or Syyskuu\or Lokakuu\or Marraskuu\or Joulukuu\fi}
+\newcommand\tamk@month{\ifcase\tamk@kk\or
+  January\or February\or March\or April\or May\or June\or
+  July\or August\or September\or October\or November\or December\fi}
+
+% Tekijät eri muodoissa
+\newcommand\tamk@tekijatallekkain{%
+  \begingroup\def\do##1##2{##1 ##2\par}\tamk@tekijat\endgroup}
+\newcommand\tamk@tekijatisolla{%
+  \begingroup
+  \let\tamk@erotin\@empty
+  \def\do##1##2{\tamk@erotin\MakeUppercase{##2, ##1}\def\tamk@erotin{ \& }}%
+  \tamk@tekijat:%
+  \endgroup}
+
+% ---------------------------------------------------------------------------
+% Sivumäärät tiivistelmään (päivittyvät seuraavalla käännöksellä)
+% ---------------------------------------------------------------------------
+\newcommand\tamk@sivujayht{\getpagerefnumber{LastPage}}
+\newcommand\tamk@liitesivuja{%
+  \ifcsname tamk@lmin@1\endcsname
+    \the\numexpr\getpagerefnumber{LastPage}-\csname tamk@lmin@1\endcsname+1\relax
+  \else 0\fi}
+\newcommand\tamk@onliitteita{\ifcsname tamk@lmin@1\endcsname}
+
+% Liitteiden sivut kirjataan aux-tiedostoon: \tamk@liitesivu{liite}{sivu}
+\newcommand\tamk@liitesivu[2]{%
+  \ifcsname tamk@lmin@#1\endcsname\else\global\@namedef{tamk@lmin@#1}{#2}\fi
+  \global\@namedef{tamk@lmax@#1}{#2}}
+
+% ---------------------------------------------------------------------------
+% Ylä- ja alatunnisteet
+% ---------------------------------------------------------------------------
+\RequirePackage{fancyhdr}
+\fancypagestyle{tamk}{%
+  \fancyhf{}%
+  \fancyhead[R]{\thepage}%
+  \renewcommand\headrulewidth{\z@}%
+  \renewcommand\footrulewidth{\z@}}
+\fancypagestyle{plain}{\pagestyle{tamk}}
+% Liitesivut: sivunumero, monisivuisessa liitteessä alle "1 (3)"
+% ja oikeaan alareunaan "(jatkuu)" (opas B).
+\fancypagestyle{tamkliite}{%
+  \pagestyle{tamk}%
+  \fancyhead[R]{\tamk@kirjaaliitesivu\thepage\tamk@liitesivunro}%
+  \fancyfoot[R]{\tamk@jatkuu}}
+
+\newcommand\tamk@kirjaaliitesivu{%
+  \ifnum\c@chapter>\z@
+    \protected@write\@auxout{}{\string\tamk@liitesivu{\the\c@chapter}{\the\c@page}}%
+  \fi}
+\newcommand\tamk@liiteonmonisivuinen[2]{% #1 tosi, #2 epätosi
+  \ifcsname tamk@lmax@\the\c@chapter\endcsname
+    \ifnum\csname tamk@lmax@\the\c@chapter\endcsname>\csname tamk@lmin@\the\c@chapter\endcsname\relax
+      #1\else #2\fi
+  \else #2\fi}
+\newcommand\tamk@liitesivunro{%
+  \tamk@liiteonmonisivuinen{%
+    \makebox[\z@][r]{\raisebox{-\tamk@yksirivi}[\z@][\z@]{%
+      \the\numexpr\c@page-\csname tamk@lmin@\the\c@chapter\endcsname+1\relax\
+      (\the\numexpr\csname tamk@lmax@\the\c@chapter\endcsname
+        -\csname tamk@lmin@\the\c@chapter\endcsname+1\relax)}}}{}}
+\newcommand\tamk@jatkuu{%
+  \tamk@liiteonmonisivuinen{%
+    \ifnum\c@page<\csname tamk@lmax@\the\c@chapter\endcsname\relax(jatkuu)\fi}{}}
+
+\pagestyle{tamk}
+
+% ---------------------------------------------------------------------------
+% Otsikot
+% Luku (\chapter): lihavoitu, ISOIN KIRJAIMIN, alkaa uudelta sivulta.
+% Alaluvut (\section, \subsection): lihavoitu. Väli edellisestä tekstistä
+% kaksi tyhjää riviä, otsikon jälkeen yksi (Word-pohjan mitat).
+% \paragraph: lihavoitu kappaleotsikko, teksti alkaa heti seuraavalta riviltä.
+% ---------------------------------------------------------------------------
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+\newif\iftamk@liitteet
+\newif\iftamk@ekaliite
+\newcommand\liitename{Liite}
+\newcommand\liitteetname{Liitteet}
+
+% Yleinen sivun yläreunan otsikko (SISÄLLYS, LÄHTEET, ...).
+% #1 teksti, #2 lisäväli otsikon jälkeen.
+\newcommand\tamk@sivuotsikko[2]{%
+  {\parskip\z@\normalfont\bfseries\noindent\MakeUppercase{#1}\par}%
+  \nobreak\vskip#2\relax}
+
+\newcommand\tamk@lukuotsikko[2]{%
+  {\parskip\z@\normalfont\bfseries\raggedright\hyphenpenalty\@M
+   \noindent
+   \ifx\relax#1\relax\else\hangindent0.64cm\hangafter\@ne\makebox[0.64cm][l]{#1}\fi
+   \MakeUppercase{#2}\par}%
+  \nobreak\vskip\tamk@rivi}
+
+\newcommand\tamk@liiteotsikko[1]{%
+  {\parskip\z@\normalfont\raggedright\noindent\liitename\ \thechapter. #1\par}%
+  \nobreak\vskip-8.4pt\relax}
+
+\newcommand\tamk@liitteetotsikko{%
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\liitteetname}%
+  \tamk@sivuotsikko{\liitteetname}{24.3pt}}
+
+\renewcommand\chapter{%
+  \clearpage
+  \global\@topnum\z@
+  \@afterindentfalse
+  \secdef\@chapter\@schapter}
+\def\@chapter[#1]#2{%
+  \iftamk@liitteet
+    \iftamk@ekaliite
+      \tamk@liitteetotsikko
+      \global\tamk@ekaliitefalse
+    \fi
+    \refstepcounter{chapter}%
+    \addcontentsline{toc}{section}{\liitename\ \thechapter. #1}%
+    \chaptermark{#1}%
+    \tamk@liiteotsikko{#2}%
+  \else
+    \refstepcounter{chapter}%
+    \addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}%
+    \chaptermark{#1}%
+    \tamk@lukuotsikko{\thechapter}{#2}%
+  \fi
+  \@afterheading}
+\def\@schapter#1{%
+  \tamk@lukuotsikko{}{#1}%
+  \@afterheading}
+
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {\tamk@rivi}{1sp}{\normalfont\bfseries\raggedright\hyphenpenalty\@M}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {\tamk@rivi}{1sp}{\normalfont\bfseries\raggedright\hyphenpenalty\@M}}
+\def\tamk@numero@section{\makebox[0.99cm][l]{\thesection}}
+\def\tamk@numero@subsection{\makebox[1.27cm][l]{\thesubsection}}
+\renewcommand\@seccntformat[1]{%
+  \ifcsname tamk@numero@#1\endcsname\csname tamk@numero@#1\endcsname
+  \else\csname the#1\endcsname\quad\fi}
+
+\RenewDocumentCommand\paragraph{s o m}{%
+  \par
+  {\noindent\normalfont\bfseries\raggedright #3\par}%
+  \nobreak\vskip-\parskip
+  \@afterheading}
+
+% Juokseva numerointi koko työn läpi
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\counterwithout{equation}{chapter}
+
+% ---------------------------------------------------------------------------
+% Kansilehti (taustakuva ja tekstien paikat Word-pohjan mukaan)
+% ---------------------------------------------------------------------------
+\newcommand\kansilehti{%
+  \clearpage
+  \thispagestyle{empty}%
+  \iftamk@tumma\else  % tummassa tilassa ei kansikuvaa (valkoinen pohja)
+    \AddToShipoutPictureBG*{\AtPageLowerLeft{%
+      \includegraphics[width=\paperwidth,height=\paperheight]{tamk-kansi.pdf}}}%
+  \fi
+  \AddToShipoutPictureFG*{\AtPageUpperLeft{%
+    \put(\LenToUnit{3cm},\LenToUnit{-477.8pt}){\tamk@kansiotsikot}%
+    \put(\LenToUnit{3cm},\LenToUnit{-651.8pt}){\tamk@kansialaosa}}}%
+  \null
+  \clearpage}
+
+\newcommand\tamk@kansiotsikot{%
+  \vtop{\hsize=14cm\parindent\z@\parskip\z@\raggedright\setstretch{1}%
+    \color{tamkviola}%
+    \fontsize{26}{34.4}\bfseries\selectfont\tamk@otsikko\par
+    \ifx\tamk@alaotsikko\@empty\else
+      \fontsize{16}{25.7}\mdseries\selectfont\tamk@alaotsikko\par
+    \fi
+    \color{tamkteksti}%
+    \fontsize{14}{24.15}\mdseries\selectfont
+    \vskip\dimexpr60.5pt-24.15pt\relax
+    \tamk@tekijatallekkain}}
+
+\newcommand\tamk@kansialaosa{%
+  \vtop{\hsize=15cm\parindent\z@\parskip\z@\raggedright\setstretch{1}%
+    \color{tamkteksti}\normalsize
+    OPINNÄYTETYÖ\par
+    \tamk@kuukausi\ \tamk@vuosi\par
+    \vskip\tamk@yksirivi
+    \tamk@tutkintoohjelma\par
+    \ifx\tamk@suuntautuminen\@empty\else\tamk@suuntautuminen\par\fi}}
+
+% ---------------------------------------------------------------------------
+% TIIVISTELMÄ ja ABSTRACT
+% ---------------------------------------------------------------------------
+% Teksti alalaitaan kiinteään kohtaan (Asiasanat / Key words) viivan alle
+\newcommand\tamk@alalaita[1]{%
+  \AddToShipoutPictureFG*{\AtPageUpperLeft{%
+    \put(\LenToUnit{4cm},\LenToUnit{-753.5pt}){\rule{\tamk@viivanpituus}{0.6pt}}%
+    \put(\LenToUnit{4cm},\LenToUnit{-773.6pt}){%
+      \vtop{\hsize=14.92cm\parindent\z@\parskip\z@\setstretch{1}\normalfont
+        \justifying\noindent#1\par}}}}}
+
+% Tietorivien ja leipätekstin välinen viiva
+\newcommand\tamk@tiivistelmaviiva{%
+  \par\vskip\dimexpr14.4pt-\prevdepth\relax
+  \hrule\@width\tamk@viivanpituus\@height0.6pt\relax
+  \prevdepth\z@
+  \vskip-4pt\relax}
+
+\newcommand\tamk@tiivistelmanalku[1]{% #1 = otsikkoteksti ja tietorivit
+  \clearpage
+  \thispagestyle{empty}%
+  \begingroup
+  \setstretch{1}\parskip\z@\justifying
+  #1%
+  \tamk@tiivistelmaviiva
+  \parskip\tamk@yksirivi}
+
+\newenvironment{tiivistelma}{%
+  \tamk@tiivistelmanalku{%
+    \tamk@sivuotsikko{Tiivistelmä}{12pt}%
+    Tampereen ammattikorkeakoulu\par
+    \tamk@tutkintoohjelma\par
+    \ifx\tamk@suuntautuminen\@empty\else\tamk@suuntautuminen\par\fi
+    \vskip\tamk@yksirivi
+    \tamk@tekijatisolla\par
+    \tamk@otsikko\par
+    \ifx\tamk@alaotsikko\@empty\else\tamk@alaotsikko\par\fi
+    \vskip\tamk@yksirivi
+    Opinnäytetyö \tamk@sivujayht\ sivua\tamk@onliitteita, joista liitteitä
+    \tamk@liitesivuja\ sivua\fi\par
+    \tamk@kuukausi\ \tamk@vuosi\par}}
+  {\par
+   \tamk@alalaita{Asiasanat: \tamk@asiasanat}%
+   \endgroup
+   \clearpage}
+
+\RenewDocumentEnvironment{abstract}{}{%
+  \tamk@tiivistelmanalku{%
+    \tamk@sivuotsikko{Abstract}{12pt}%
+    Tampereen ammattikorkeakoulu\par
+    Tampere University of Applied Sciences\par
+    \tamk@degreeprogramme\par
+    \ifx\tamk@programmeoption\@empty\else\tamk@programmeoption\par\fi
+    \vskip\tamk@yksirivi
+    \tamk@tekijatisolla\par
+    \tamk@title\par
+    \ifx\tamk@subtitle\@empty\else\tamk@subtitle\par\fi
+    \vskip\tamk@yksirivi
+    Bachelor's thesis \tamk@sivujayht\ pages\tamk@onliitteita, appendices
+    \tamk@liitesivuja\ pages\fi\par
+    \tamk@month\ \tamk@vuosi\par}%
+  \begin{otherlanguage}{english}}
+  {\par\end{otherlanguage}%
+   \tamk@alalaita{Key words: \tamk@keywords}%
+   \endgroup
+   \clearpage}
+
+% ---------------------------------------------------------------------------
+% TEKOÄLYN KÄYTTÖ OPINNÄYTTEESSÄ
+%   \begin{tekoaly}{kyllä}  tai  \begin{tekoaly}{ei}
+%     \sovellukset{...} \kayttotarkoitus{...} \osiot{...}
+%   \end{tekoaly}
+% ---------------------------------------------------------------------------
+\newcommand\tamk@ruutu[1]{% #1 = x jos rastitettu
+  \begingroup\setlength\unitlength{1pt}\linethickness{0.5pt}%
+  \raisebox{-0.5pt}{\begin{picture}(8,8)
+    \put(0,0){\framebox(8,8){}}
+    \if x#1\put(0,0){\line(1,1){8}}\put(0,8){\line(1,-1){8}}\fi
+  \end{picture}}\endgroup}
+
+\newcommand\tamk@ai@kaytetty{}
+\NewDocumentEnvironment{tekoaly}{m}{%
+  \clearpage
+  \def\tamk@ai@kaytetty{#1}%
+  \def\tamk@ai@sovellukset{[Listaa tähän kaikki tekoälysovellukset ja niiden
+    versiot, joita olet käyttänyt opinnäytetyöprosessin aikana.]}%
+  \def\tamk@ai@tarkoitus{[Kuvaa tähän yksityiskohtaisesti, mihin tarkoitukseen ja
+    miten tekoälyä on sovellettu opinnäytteeseen opinnäytetyöprosessin aikana.]}%
+  \def\tamk@ai@osiot{[Luettele tähän kaikki opinnäytteen vaiheet ja osiot, joissa
+    tekoälyä on opinnäytetyöprosessin aikana käytetty.]}%
+  \def\sovellukset##1{\def\tamk@ai@sovellukset{##1}}%
+  \def\kayttotarkoitus##1{\def\tamk@ai@tarkoitus{##1}}%
+  \def\osiot##1{\def\tamk@ai@osiot{##1}}%
+  \ignorespaces}
+  {\tamk@tekoalysivu\clearpage}
+
+\newcommand\tamk@tekoalysivu{%
+  \begingroup
+  \raggedright
+  \tamk@sivuotsikko{Tekoälyn käyttö opinnäytteessä}{2.6pt}%
+  Opinnäytteessäni on käytetty tekoälysovelluksia:\par
+  \def\tamk@kylla{kyllä}\def\tamk@kyllaa{kylla}\def\tamk@ei{ei}%
+  \edef\tamk@vastaus{\tamk@ai@kaytetty}%
+  {\parskip\z@\leftskip1.31cm
+   \makebox[0.6cm][l]{\tamk@ruutu{\ifx\tamk@vastaus\tamk@ei x\fi}}Ei\par
+   \vskip2.3pt
+   \makebox[0.6cm][l]{\tamk@ruutu{\ifx\tamk@vastaus\tamk@kylla x\fi
+                                  \ifx\tamk@vastaus\tamk@kyllaa x\fi}}Kyllä\par}%
+  \ifx\tamk@vastaus\tamk@ei\else
+    \vskip11.6pt
+    Ilmoitukseni mukaan olen käyttänyt opinnäytteessäni opinnäytetyöprosessin
+    aikana seuraavia tekoälysovelluksia:\par
+    \vskip\tamk@rivi
+    Tekoälysovellusten nimet ja versiot: \tamk@ai@sovellukset\par
+    \vskip\tamk@rivi
+    Käyttötarkoitus: \tamk@ai@tarkoitus\par
+    \vskip\tamk@rivi
+    Osiot, joissa tekoälyä on käytetty: \tamk@ai@osiot\par
+  \fi
+  \vfill
+  \hrule\@width\tamk@viivanpituus\@height0.6pt\relax
+  \prevdepth\z@\parskip\z@\vskip4.9pt
+  Olen tietoinen siitä, että olen täysin vastuussa koko opinnäytteeni sisällöstä,
+  mukaan lukien osat, joissa on hyödynnetty tekoälyä, ja hyväksyn vastuun
+  mahdollisista eettisten ohjeiden rikkomuksista.\par
+  \vskip 2\tamk@rivi
+  \endgroup}
+
+% ---------------------------------------------------------------------------
+% SISÄLLYS
+% ---------------------------------------------------------------------------
+\RequirePackage{titletoc}
+% titletoc määrittelee osittaisia sisällysluetteloita varten komennon \printlist,
+% joka peittäisi biblatexin samannimisen komennon. Osittaisia ei käytetä.
+\let\printlist\@undefined
+\let\ttl@printlist\@undefined
+% Pistejohde ulottuu sivunumeroon asti kuten Wordissa
+\newcommand\tamk@pisteet{\titlerule*[3.3pt]{.}\nobreak\thecontentspage}
+\titlecontents{chapter}[0.6cm]{}
+  {\contentslabel{0.6cm}\MakeUppercase}{\hspace*{-0.6cm}\MakeUppercase}
+  {\tamk@pisteet}[\addvspace{5pt}]
+\titlecontents{section}[1.4cm]{}
+  {\contentslabel{0.8cm}}{\hspace*{-0.8cm}}
+  {\tamk@pisteet}[\addvspace{5pt}]
+\titlecontents{subsection}[2.6cm]{}
+  {\contentslabel{1.2cm}}{\hspace*{-1.2cm}}
+  {\tamk@pisteet}[\addvspace{5pt}]
+\contentsmargin{0.8cm}
+
+\newcommand\sisallysluettelo{%
+  \clearpage
+  \begingroup
+  \setstretch{1}\parskip\z@
+  \hsize=\dimexpr\textwidth-1.05cm\relax\linewidth\hsize
+  \tamk@sivuotsikko{Sisällys}{36.2pt}%
+  \@starttoc{toc}%
+  \par\endgroup
+  \clearpage}
+\renewcommand\tableofcontents{\sisallysluettelo}
+
+% ---------------------------------------------------------------------------
+% ERITYISSANASTO / LYHENTEET JA TERMIT
+%   \begin{lyhenteet}{Erityissanasto}  \item[TAMK] Tampereen ...  \end{lyhenteet}
+% ---------------------------------------------------------------------------
+\newcommand\tamk@lyhennenimi[1]{#1\hfil}
+\NewDocumentEnvironment{lyhenteet}{m}{%
+  \clearpage
+  \tamk@sivuotsikko{#1}{42.3pt}%
+  \begin{list}{}{%
+    \setlength\leftmargin{4.6cm}\setlength\labelwidth{4.6cm}%
+    \setlength\labelsep\z@\setlength\itemindent\z@
+    \setlength\topsep\z@\setlength\partopsep\z@
+    \setlength\itemsep\z@\setlength\parsep\z@
+    \let\makelabel\tamk@lyhennenimi}}
+  {\end{list}}
+
+% ---------------------------------------------------------------------------
+% LÄHTEET
+% ---------------------------------------------------------------------------
+\newcommand\lahdeluettelo{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{Lähteet}%
+  \tamk@sivuotsikko{Lähteet}{31.2pt}%
+  \begingroup
+  \setstretch{1}\RaggedRight
+  \begin{refcontext}[sorting=nyt]
+    \printbibliography[heading=none]
+  \end{refcontext}
+  \endgroup}
+
+% ---------------------------------------------------------------------------
+% LIITTEET: \appendix, sen jälkeen jokainen liite omana \chapter{...}
+% ---------------------------------------------------------------------------
+\renewcommand\appendix{%
+  \clearpage
+  \global\tamk@liitteettrue
+  \global\tamk@ekaliitetrue
+  \setcounter{chapter}{0}%
+  \gdef\thechapter{\arabic{chapter}}%
+  \pagestyle{tamkliite}}
+
+% ---------------------------------------------------------------------------
+% Kuvatekstit ja kelluvat ympäristöt
+%   table  -> TAULUKKO 1. Otsikko.  (otsikko yläpuolelle)
+%   kuva   -> KUVA 1. Otsikko.      (valokuvat, kuvankaappaukset)
+%   kuvio  -> KUVIO 1. Otsikko.     (kaaviot, kuvaajat; sama kuin figure)
+%   koodi  -> KOODI 1. Otsikko.     (ohjelmakoodi)
+% Otsikon loppupiste lisätään automaattisesti.
+% ---------------------------------------------------------------------------
+\RequirePackage{caption}
+\captionsetup{font={normalsize,stretch=1},labelfont=up,textfont=up,
+  labelsep=period,textformat=period,justification=justified,
+  singlelinecheck=false,skip=10pt}
+\captionsetup[table]{position=top}
+\RequirePackage{newfloat}
+\DeclareFloatingEnvironment[fileext=lokv,listname={Kuvat},name=KUVA,
+  placement=htbp,within=none]{kuva}
+\DeclareFloatingEnvironment[fileext=lokd,listname={Koodit},name=KOODI,
+  placement=htbp,within=none]{koodi}
+\NewDocumentEnvironment{kuvio}{O{htbp}}{\begin{figure}[#1]}{\end{figure}}
+\def\fps@figure{htbp}
+\def\fps@table{htbp}
+\setlength\intextsep{\tamk@rivi}
+\setlength\textfloatsep{\tamk@rivi}
+\setlength\floatsep{\tamk@rivi}
+% Kelluvat mieluummin tekstin joukkoon; pelkät kelluvat sivut alkavat ylhäältä
+\renewcommand\topfraction{0.85}
+\renewcommand\bottomfraction{0.6}
+\renewcommand\textfraction{0.1}
+\renewcommand\floatpagefraction{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlength\@fptop{\z@}
+\setlength\@fpsep{\tamk@rivi}
+\setlength\@fpbot{\z@ \@plus 1fil}
+% setspace tekee kelluvista rivivälin 1; Wordin taulukoissa rivin korkeus
+% vastaa riviväliä 1,5
+\AddToHook{env/table/begin}{\renewcommand\arraystretch{1.5}\sisetup{mode=text}}
+
+\addto\captionsfinnish{%
+  \def\tablename{TAULUKKO}%
+  \def\figurename{KUVIO}%
+  \def\contentsname{SISÄLLYS}%
+  \def\bibname{LÄHTEET}%
+  \def\appendixname{Liite}}
+
+% ---------------------------------------------------------------------------
+% Luettelot: viiva, ei tyhjää riviä johdantolauseen ja luettelon välissä
+% ---------------------------------------------------------------------------
+\RequirePackage{enumitem}
+% LaTeX lisää ennen ensimmäistä kohtaa ulomman \parskipin; se perutaan.
+\newlength\tamk@listaparskip
+\AddToHook{env/itemize/before}{\setlength\tamk@listaparskip{\parskip}}
+\AddToHook{env/enumerate/before}{\setlength\tamk@listaparskip{\parskip}}
+\AddToHook{env/description/before}{\setlength\tamk@listaparskip{\parskip}}
+\setlist{topsep=\z@,partopsep=\z@,parsep=\z@,itemsep=\z@,
+  before=\vspace{-\tamk@listaparskip}}
+\setlist[itemize]{label=\textendash,leftmargin=0.63cm,labelindent=\z@,labelsep=*}
+\setlist[itemize,2]{label=\textendash,leftmargin=0.63cm}
+\setlist[enumerate]{label=\arabic*.,leftmargin=0.63cm,labelindent=\z@,labelsep=*}
+
+% ---------------------------------------------------------------------------
+% Pitkä lainaus (yli 3 riviä): sisennys 2,3 cm, riviväli 1, ei lainausmerkkejä
+% ---------------------------------------------------------------------------
+\renewenvironment{quote}{%
+  \par
+  \begingroup
+  \setstretch{1}\setlength\parskip{\tamk@yksirivi}%
+  \leftskip2.3cm\rightskip\z@
+  \vskip\dimexpr\tamk@rivi-\tamk@yksirivi\relax}
+  {\par\endgroup}
+\let\quotation\quote
+\let\endquotation\endquote
+
+% ---------------------------------------------------------------------------
+% Numerot ja yksiköt (siunitx). Lähteessä aina desimaalipiste:
+% \num{2.5} -> 2,5   \qty{22.5}{\volt} -> 22,5 V
+% ---------------------------------------------------------------------------
+\RequirePackage{siunitx}
+\sisetup{
+  mode=match,
+  output-decimal-marker={,},
+  group-separator={\,},
+  exponent-product=\cdot,
+  list-pair-separator={ ja },
+  list-final-separator={ ja },
+  range-phrase={--},
+  range-units=single}
+\iftamk@desimaalipiste\sisetup{output-decimal-marker={.}}\fi
+
+% Pystyt d, e ja i kaavoissa (opas G)
+\newcommand\dd{\mathop{}\!\mathrm{d}}
+\newcommand\ee{\mathrm{e}}
+\newcommand\ii{\mathrm{i}}
+
+% ---------------------------------------------------------------------------
+% Ohjelmakoodi (listings)
+% ---------------------------------------------------------------------------
+\RequirePackage{listings}
+\lstdefinelanguage{JavaScript}{
+  morekeywords={async,await,break,case,catch,class,const,continue,default,
+    delete,do,else,export,extends,false,finally,for,function,if,import,in,
+    instanceof,let,new,null,return,super,switch,this,throw,true,try,typeof,
+    undefined,var,void,while,yield},
+  sensitive=true,
+  morecomment=[l]{//},morecomment=[s]{/*}{*/},
+  morestring=[b]",morestring=[b]',morestring=[b]`}
+\lstdefinestyle{tamk}{
+  basicstyle=\ttfamily\small\setstretch{1},
+  backgroundcolor=\color{tamkkoodi},
+  keywordstyle=\bfseries\color{tamkviola},
+  commentstyle=\itshape\color{tamkkoodiharmaa},
+  stringstyle=\color{tamkkoodijono},
+  numbers=left,numberstyle=\scriptsize\color{tamkkoodinumero},numbersep=8pt,
+  xleftmargin=2.2em,framexleftmargin=2.2em,
+  frame=tb,framerule=\z@,framesep=4pt,
+  aboveskip=\z@,belowskip=\z@,
+  columns=fixed,basewidth=0.55em,keepspaces=true,
+  breaklines=true,showstringspaces=false,tabsize=4,upquote=true,
+  extendedchars=true,inputpath=koodit}
+\lstset{style=tamk}
+\lst@AddToHook{TextStyle}{\def\lst@basicstyle{\ttfamily}}
+
+% ---------------------------------------------------------------------------
+% Lähdeviitteet: oma TAMK-tyyli (tamk.bbx, tamk.cbx)
+% ---------------------------------------------------------------------------
+\RequirePackage[autostyle]{csquotes}
+\RequirePackage[backend=biber,style=tamk]{biblatex}
+\RequirePackage{xurl}
+
+% ---------------------------------------------------------------------------
+% PDF: linkit ja metatiedot
+% ---------------------------------------------------------------------------
+\RequirePackage[hidelinks,bookmarksnumbered,pdfdisplaydoctitle,unicode]{hyperref}
+\AtBeginDocument{%
+  \hypersetup{
+    pdftitle={\tamk@otsikko},
+    pdfauthor={\tamk@tekijatpdf},
+    pdfsubject={Opinnäytetyö, Tampereen ammattikorkeakoulu},
+    pdfkeywords={\tamk@asiasanat}}}
+
+\endinput

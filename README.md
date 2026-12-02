@@ -1,0 +1,127 @@
+# TAMKin opinnäytetyöpohja (LaTeX)
+
+LaTeX-pohja, joka vastaa TAMKin Word-raporttipohjaa (`2024_raporttipohja_300925.docx`) ja Kirjallisen raportoinnin oppaita A–G. Pohjassa ovat valmiina kansilehti, tiivistelmä, abstract, tekoälysivu, sisällysluettelo, erityissanasto, lähdeluettelo, liitteet ja TAMKin viittaustyyli.
+
+## Vaatimukset
+
+- TeX Live tai MiKTeX, jossa on LuaLaTeX, biber ja latexmk
+- Fontit Arial, Cambria Math ja Consolas, jotka tulevat Windowsin ja Officen mukana. Jos niitä ei ole, pohja käyttää korvaavia fontteja (Liberation Sans tai TeX Gyre Heros, Latin Modern Math, DejaVu Sans Mono).
+- Suositus: VS Code ja LaTeX Workshop -laajennus
+
+## Kääntäminen
+
+```
+latexmk
+```
+
+Komento ajaa LuaLaTeXin ja biberin niin monta kertaa kuin tarvitaan. Valmis PDF on tiedosto `build/opinnaytetyo.pdf`. Kaikki väliaikaiset tiedostot menevät kansioon `build/`, joten projektin juurikansio pysyy siistinä. Komento `latexmk -c` siivoaa väliaikaiset tiedostot.
+
+**VS Code:** avaa koko kansio (*File → Open Folder*). Kansiossa `.vscode/` ovat valmiina:
+
+- VS Code ehdottaa LaTeX Workshop -laajennuksen asentamista, jos sitä ei ole.
+- Kansiota avattaessa `opinnaytetyo.tex` aukeaa automaattisesti. Ensimmäisellä kerralla VS Code kysyy, sallitaanko kansion automaattiset tehtävät: valitse *Allow*.
+- Tallennus kääntää työn. PDF-esikatselu (Ctrl+Alt+V) aukeaa oikealle puolelle tiedostosta `build/opinnaytetyo.pdf`.
+- SyncTeX toimii: Ctrl+klikkaus PDF:ssä vie lähdekoodiin.
+- Pitkät rivit rivitetään näytöllä, eikä haku etsi kansiosta `build/`.
+- Ctrl+Shift+B kääntää, ja tehtävä *Siivoa build/* tyhjentää käännöskansion.
+
+Kääntäminen pelkällä `lualatex`-komennolla ei toimi, koska tyylitiedostot ovat kansiossa `tyyli/` ja latexmk kertoo LaTeXille niiden sijainnin.
+
+## Kansiot
+
+```
+opinnaytetyo.tex   päätiedosto: tietolohko ja lukujen järjestys
+lahteet.bib        lähteet
+alku/              tiivistelmä, abstract, tekoälysivu, erityissanasto
+luvut/             yksi tiedosto lukua kohti: 01-johdanto.tex, 02-teoria.tex …
+liitteet/          yksi tiedosto liitettä kohti: liite-01-….tex …
+kuvat/             kuvat, alikansio luvuittain: kuvat/02-teoria/…
+koodit/            ohjelmakooditiedostot, alikansio luvuittain
+tyyli/             luokka, viittaustyyli ja kansikuva (älä muokkaa)
+build/             käännöksen tulokset ja PDF (syntyy automaattisesti)
+```
+
+Käytännöt:
+
+- **Uusi luku:** luo tiedosto, esimerkiksi `luvut/06-johtopaatokset.tex`, ja lisää päätiedostoon rivi `\include{luvut/06-johtopaatokset}`. Liitteet lisätään samalla tavalla `\appendix`-rivin jälkeen.
+- **Numeroetuliite** (`01-`, `02-` …) pitää tiedostot lukujärjestyksessä. Luvun kuvien ja koodien alikansio nimetään samoin kuin luvun tiedosto.
+- **Polut:** kansioita `kuvat/` ja `koodit/` ei kirjoiteta polkuihin. Kirjoita siis `\includegraphics{02-teoria/kaavio}` ja `\lstinputlisting{04-tulokset/mittaus.py}`.
+- **Viittausnimien etuliitteet:** `luku:`, `kuva:`, `kuvio:`, `taulukko:`, `koodi:`, `yht:` ja `liite:`. Esimerkki: `\label{kuvio:portland}` ja tekstissä `kuvio~\ref{kuvio:portland}`.
+- **Vain yhden luvun kääntäminen:** poista päätiedostosta rivin `\includeonly{luvut/02-teoria}` kommenttimerkki. Käännös on nopeampi, ja sivu- ja kuvanumerot pysyvät edellisen täyden käännöksen mukaisina. Palauta kommenttimerkki ennen lopullista käännöstä.
+
+## Tietolohko
+
+Täytä päätiedoston alussa oleva lohko. Kansilehti, tiivistelmä, abstract ja PDF:n tiedot muodostuvat siitä automaattisesti.
+
+| Komento | Merkitys |
+|---|---|
+| `\otsikko{…}`, `\alaotsikko{…}` | työn nimi ja alaotsikko; poista alaotsikon rivi, jos alaotsikkoa ei ole |
+| `\tekija{Etunimi}{Sukunimi}` | yksi rivi jokaista tekijää kohti |
+| `\tutkintoohjelma{…}`, `\suuntautuminen{…}` | tutkinto-ohjelma ja suuntautuminen; poista suuntautumisen rivi, jos sitä ei ole |
+| `\pvm{3}{2026}` | valinnainen: lukitsee kuukauden ja vuoden; ilman sitä käytetään käännöspäivän kuukautta ja vuotta |
+| `\asiasanat{…}` | tiivistelmän asiasanat |
+| `\englanninotsikko`, `\englanninalaotsikko`, `\degreeprogramme`, `\programmeoption`, `\keywords` | samat tiedot englanniksi abstractia varten |
+
+Sivumäärä ja liitteiden sivumäärä lasketaan automaattisesti. Ne ovat oikein toisesta käännöksestä alkaen, ja latexmk hoitaa tämän itse.
+
+## Tekstin kirjoittaminen
+
+Kirjoita tavallista LaTeXia. Pohja muotoilee tekstin TAMKin ohjeiden mukaiseksi.
+
+- **Otsikot:** `\chapter`, `\section` ja `\subsection` tuottavat numeroidut otsikot. `\paragraph{…}` tuottaa kappaleotsikon, jota ei numeroida eikä näytetä sisällysluettelossa.
+- **Luettelot:** `itemize` ja `enumerate`.
+- **Pitkät lainaukset:** `quote`. Tutkimusaineiston lainaus kursivoidaan kirjoittamalla `\begin{quote}\itshape …`.
+- **Taulukot:** `table`-ympäristö. Otsikko on taulukon yläpuolella, ja rivien väli ja ruudukko tulevat pohjasta. Desimaaliluvut kirjoitetaan pisteellä, ja `S`-sarake tasaa ne. Esimerkki on tiedostossa `luvut/02-teoria.tex`.
+- **Kuvat:** valokuvat ja kuvankaappaukset kirjoitetaan `kuva`-ympäristöön (KUVA 1.). Kaaviot ja kuvaajat kirjoitetaan `kuvio`-ympäristöön (KUVIO 1.). Molemmat toimivat kuten `figure`, ja otsikko tulee kuvan alle. Kuvaajan nimi kirjoitetaan otsikkoon: `(Kuva: Etunimi Sukunimi 2024)`. Anna jokaiselle kuvalle vaihtoehtoinen teksti, esimerkiksi `\includegraphics[width=12cm, alt={Kuvaus}]{…}`.
+- **Ohjelmakoodi:** `koodi`-ympäristö (KOODI 1.), jonka sisällä on `lstlisting` tai `\lstinputlisting`. Lyhyt koodi tekstin seassa kirjoitetaan komennolla `\lstinline{…}`.
+- **Yhtälöt:** `equation` tuottaa numeroidun yhtälön ja `equation*` numeroimattoman. Luvut ja yksiköt kirjoitetaan `siunitx`-paketin komennoilla `\qty{22.5}{\volt}` ja `\num{1234.5}`. Lähteeseen kirjoitetaan aina desimaalipiste, ja pohja tulostaa pilkun. Pystyt d, e ja i: `\dd`, `\ee`, `\ii`.
+- **Erityissanasto:** tiedostossa `alku/lyhenteet.tex` on ympäristö `\begin{lyhenteet}{Erityissanasto}` tai `{Lyhenteet ja termit}`, jonka sisällä kukin termi kirjoitetaan muodossa `\item[lyhenne] selitys`. Jos sanastoa ei tarvita, poista tiedosto ja sen `\include`-rivi.
+- **Tekoälysivu:** tiedostossa `alku/tekoaly.tex` valitaan `\begin{tekoaly}{kyllä}` tai `{ei}`. Kun vastaus on kyllä, täytä kentät `\sovellukset`, `\kayttotarkoitus` ja `\osiot`.
+- **Liitteet:** `\appendix`-rivin jälkeen jokainen `\chapter{…}` muuttuu muotoon "Liite N. Otsikko". LIITTEET-otsikko, sisällysluettelon rivit sekä monisivuisen liitteen merkinnät "1 (3)" ja "(jatkuu)" tulevat automaattisesti.
+
+## Lähdeviitteet
+
+| Kirjoitat | Tulos |
+|---|---|
+| `\parencite[15]{korpela2018}` | (Korpela 2018, 15) |
+| `\textcite{kekale2020}` | Kekäle ja Puusa (2020) |
+| `\lviite[41--43]{kekale2020}` | (Kekäle & Puusa 2020, 41–43.), kun viite päättää kappaleen ja seisoo virkkeiden jälkeen |
+| `Hannikaisen \vuosi{hannikainen2020} mukaan` | Hannikaisen (2020) mukaan |
+| `\parencite{kuisma2019,franssila2010}` | lähteet järjestyvät automaattisesti vanhimmasta uusimpaan |
+| `\parencites[5]{franssila2010}[34]{kuisma2019}` | lähteet, joilla on omat sivunumerot; **kirjoita ne itse vuosijärjestykseen** |
+
+Kolmen tai neljän tekijän lähteessä kaikki nimet näkyvät ensimmäisessä viitteessä ja myöhemmin muoto "Haapakoski ym.". Kun tekijöitä on yli neljä, muotoa "ym." käytetään heti. Saman tekijän saman vuoden julkaisut erotetaan muodolla 2020a, 2020b, ja jos vuosi puuttuu, tulostuu n.d.
+
+Lähdeluettelo tulostuu komennolla `\lahdeluettelo`, ja siihen tulevat vain ne lähteet, joihin tekstissä viitataan. Tiedoston `lahteet.bib` alussa on ohjeet ja esimerkki jokaisesta lähdetyypistä. Tärkeimmät:
+
+- **Yhteisö tekijänä:** `author = {{Sosped-säätiö}}` (kaksinkertaiset aaltosulkeet).
+- **Verkkolähde:** `urldate = {2022-09-12}` tuottaa merkinnän "Viitattu 12.9.2022."
+- **Vaatii käyttöoikeuden:** `keywords = {kayttooikeus}`.
+- **DOI:** `doi = {10.…}`. Kun DOI on annettu, se näytetään URL:n sijaan.
+- **Laki:** `@legislation` kenttinä `title`, `date` ja `number`. Viite on (Elintarvikelaki 297/2021).
+- **EU-direktiivi:** `@legislation` ilman `number`-kenttää, kenttinä `journaltitle` ja `date`.
+- **Standardi:** `@standard`, jossa standardin tunnus on tekijänä: `author = {{SFS 5989}}`.
+- **Opinnäytetyö:** `@thesis`. **Luento, haastattelu tai muu harvinainen lähde:** `@misc`, kuvaus kentässä `howpublished`.
+
+## Luokan valinnat
+
+- `\documentclass[desimaalipiste]{tamk-opinnaytetyo}` tulostaa desimaalipisteen pilkun sijaan, esimerkiksi tekniikan aloilla.
+- `\documentclass[tumma]{tamk-opinnaytetyo}` on tumma luonnostila: vaalea teksti tummanharmaalla pohjalla, eikä kansilehdellä ole logoja. Tila on tarkoitettu vain näytöllä lukemiseen kirjoittamisen aikana, joten poista optio ennen lopullista käännöstä. Valkoisella pohjalla olevat kuvat jäävät valkoisiksi. Optiot yhdistetään pilkulla: `[tumma,desimaalipiste]`.
+- **Saavutettava (tagattu) PDF:** poista päätiedoston ensimmäiseltä riviltä `\DocumentMetadata{…}` kommenttimerkki. Rivin on oltava ennen `\documentclass`-riviä. Toiminto on LaTeXin uusi ja kokeellinen ominaisuus. Muista silloin myös kuvien `alt`-tekstit.
+
+## Git
+
+Tiedostot `.gitignore` ja `.gitattributes` ovat valmiina. Versionhallintaan menevät vain lähdetiedostot, ja kansio `build/` sekä LaTeXin väliaikaiset tiedostot jätetään pois.
+
+**Älä pidä git-repositoriota OneDrive-kansiossa.** OneDrive synkronoi `.git`-kansion tiedostoja yksitellen, ja se voi rikkoa repositorion. Suositeltu tapa:
+
+1. Kopioi pohja OneDriven ulkopuolelle, esimerkiksi kansioon `C:\opinnaytetyo`.
+2. Aja siellä `git init`.
+3. Käytä varmuuskopiona etärepositoriota, esimerkiksi GitHubia tai GitLabia, ja tee push säännöllisesti.
+
+Jos kansion on pakko olla OneDrivessa, keskeytä synkronointi gitin käytön ajaksi.
+
+## Tunnetut rajoitukset
+
+- Komento `\parencites`, jossa lähteillä on omat sivunumerot, ei järjestä lähteitä automaattisesti.
+- Kansikuva (`tyyli/tamk-kansi.pdf`) on muunnettu Word-pohjasta, eikä sitä ole tarkoitus muokata.

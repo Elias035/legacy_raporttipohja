@@ -1,0 +1,17 @@
+# Kaikki tekstitiedostot LF-rivinvaihdoilla kaikilla koneilla
+* text=auto eol=lf
+
+*.tex   text eol=lf
+*.bib   text eol=lf
+*.cls   text eol=lf
+*.bbx   text eol=lf
+*.cbx   text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+latexmkrc text eol=lf
+
+*.pdf   binary
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.svg   text eol=lf

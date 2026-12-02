@@ -1,0 +1,119 @@
+\chapter{Teoreettinen tausta}
+\label{luku:teoria}
+
+\section{Tekstiviitteet}
+
+% Lähteet ovat Kirjallisen raportoinnin oppaan E ja G esimerkkejä. Tekstit
+% ovat täytettä, joka näyttää viittausten muodot.
+
+Suuren kokoluokan energiavarastoinnin teknologioita on vertailtu sekä
+teknisestä että taloudellisesta näkökulmasta \parencite[15]{korpela2018}. Viite merkitään sulkeisiin
+virkkeen sisään ennen loppupistettä.
+
+Kun lähdettä referoidaan usean virkkeen verran, viite merkitään virkkeiden
+jälkeen. Silloin viite muodostaa sulkeiden sisällä itsenäisen, pisteeseen
+päättyvän kokonaisuuden. \lviite[41--43]{kekale2020}
+
+\textcite{kekale2020} tarkastelevat realistista ja konstruktionistista
+maailmankäsitystä. Hannikaisen \vuosi{hannikainen2020} mukaan Suomella on
+paljon kehitettävää siinä, miten kalaa tarjotaan syötäväksi.
+
+Kolmen tai neljän tekijän lähteessä kaikki nimet mainitaan vain ensimmäisellä
+kerralla \parencite[12]{haapakoski2020}. Seuraavalla kerralla viite
+tiivistyy \parencite[14]{haapakoski2020}. Yli neljän tekijän lähteessä
+käytetään lyhennettä ym. heti \parencite[34--36]{kuisma2019}. Useat lähteet
+järjestyvät automaattisesti vanhimmasta uusimpaan
+\parencite{kuisma2019,franssila2010}. Jos lähteillä on omat sivunumerot,
+käytetään komentoa \verb|\parencites| ja lähteet kirjoitetaan itse
+vuosijärjestykseen \parencites[5]{franssila2010}[34]{kuisma2019}.
+
+\subsection{Kolmannen tason otsikko}
+
+Lähteellä, jolla ei ole henkilötekijää, viitteessä on julkaisijayhteisö
+\parencite{sosped} tai sivun otsikko \parencite{kansainvalinentamk}. Lakiin
+viitataan lain nimellä ja numerolla \parencite{elintarvikelaki}, standardiin
+tunnuksella \parencite[15]{sfs5989}.
+
+Tammelinin \vuosi{tammelin2016} mukaan liikunta vaikuttaa lasten kasvuun
+monella tavalla, joita ovat esimerkiksi
+\begin{itemize}
+  \item fyysinen kasvu
+  \item motorinen kehitys
+  \item sosiaaliset taidot
+  \item oppimisen edellytykset.
+\end{itemize}
+
+Suoran lainauksen käyttäminen on perusteltua silloin, kun tiedon referoiminen
+omin sanoin ei ole mahdollista tai mielekästä. Yli kolme riviä pitkä lainaus
+kirjoitetaan \texttt{quote}-ympäristöön:
+\begin{quote}
+Tähän kirjoitetaan yli kolmen rivin mittainen suora lainaus täsmälleen
+alkuperäisen tekstin mukaisesti. Lainaus sisennetään 2,3 cm, kirjoitetaan
+rivivälillä 1 eikä sitä merkitä lainausmerkeillä, sillä sisennys jo itsessään
+kertoo, että kyseessä on sitaatti. Tekstiviite merkitään aina lainauksen
+loppuun, esimerkiksi komennolla \verb|\lviite[sivu]{avain}|.
+\end{quote}
+
+Tutkimusaineistosta poimitut lainaukset kursivoidaan:
+\begin{quote}\itshape
+Aluksi työ tuntui vaikealta, mutta kun tiimi oppi tuntemaan perheet, kaikki
+helpottui. Nykyään en vaihtaisi tätä työtä mihinkään. (H3)
+\end{quote}
+
+\paragraph{Kappaleotsikko}
+Kappaleotsikko lihavoidaan, ja teksti alkaa heti seuraavalta riviltä.
+Kappaleotsikot eivät näy sisällysluettelossa.
+
+\section{Taulukot ja kuvat}
+
+Taulukko sijoitetaan sen tekstin jälkeen, jossa siihen viitataan. Taulukon
+otsikko tulee taulukon yläpuolelle (taulukko~\ref{taulukko:ph}). Taulukko ei saa
+olla kuvana, koska ruudunlukijat eivät osaa lukea kuvaa. Desimaaliluvut
+kirjoitetaan pisteellä, ja \texttt{S}-sarake näyttää ne pilkulla.
+
+\begin{table}[htbp]
+  \caption{Aineiden pH-arvoja}
+  \label{taulukko:ph}
+  \begin{tabularx}{\linewidth}{|l|X|S[table-format=2.1]|X|}
+    \hline
+    Havainto & Aine & {pH} & Tulkinta \\ \hline
+    1  & Coca-Cola               & 2.8  & hapan \\ \hline
+    2  & maito                   & 6.2  & hapan \\ \hline
+    3  & veri (ihminen)          & 7.4  & normaali \\ \hline
+    4  & järvivesi (ideaali)     & 7.3  & normaali \\ \hline
+    5  & saippua                 & 9.8  & emäksinen \\ \hline
+    6  & Kyrönjoki, syys/2011    & 5.4  & hapan \\ \hline
+    7  & ammoniakki (NH\textsubscript{3}) & 11.1 & emäksinen \\ \hline
+    8  & lipeä (NaOH)            & 13.5 & emäksinen \\ \hline
+    9  & konetiskiaine, liuos    & 11.3 & emäksinen \\ \hline
+    10 & konetiskiaine, tiiviste & 13.8 & emäksinen \\ \hline
+    11 & sitruuna                & 2.5  & hapan \\ \hline
+    12 & tislattu vesi           & 7.0  & normaali \\ \hline
+  \end{tabularx}
+\end{table}
+
+Valokuvat ja kuvankaappaukset merkitään kuviksi (kuva~\ref{kuva:oppimisymparisto}).
+Kuvan otsikko tulee kuvan alapuolelle, ja kuvaajan nimi merkitään sulkeisiin
+otsikon perään. Vaihtoehtoinen teksti annetaan \texttt{alt}-avaimella.
+
+\begin{kuva}[htbp]
+  \includegraphics[width=12.68cm,
+    alt={Simulaatiohuone, jossa potilasnukke makaa sairaalasängyssä.}]
+    {02-teoria/oppimisymparisto}
+  \caption{Esimerkki hoitotyön oppimisympäristöstä (Kuva: Jonne Renvall 2016)}
+  \label{kuva:oppimisymparisto}
+\end{kuva}
+
+Kuvioita ovat kaaviot, kuvaajat ja muut graafiset esitykset
+(kuvio~\ref{kuvio:portland}).
+
+\begin{kuvio}
+  \includegraphics[width=12.68cm,
+    alt={Pylväskaavio Portland-sementin oksidien pitoisuuksista. Suurin on
+         kalsiumoksidi, noin 64 prosenttia.}]
+    {02-teoria/portland-sementti}
+  \caption{Portland-sementin koostumus}
+  \label{kuvio:portland}
+\end{kuvio}
+
+Aloita toinen kappale tästä.

@@ -1,0 +1,76 @@
+%% tamk.cbx – TAMKin tekstiviitteet (Kirjallisen raportoinnin opas D)
+%%
+%%   \parencite[15]{korpela2018}        -> (Korpela 2018, 15)
+%%   \textcite{kekale2020}              -> Kekäle ja Puusa (2020)
+%%   \lviite[41--43]{kekale2020}        -> (Kekäle & Puusa 2020, 41–43.)
+%%   Hannikaisen \vuosi{hannikainen2020} mukaan -> Hannikaisen (2020) mukaan
+\ProvidesFile{tamk.cbx}[2026/12/02 v1.0 TAMK]
+
+\RequireCitationStyle{authoryear-comp}
+
+\ExecuteBibliographyOptions{
+  citetracker=true,
+  sortcites=true,
+  maxcitenames=4,
+  mincitenames=1,
+  uniquename=false,
+  uniquelist=false,
+}
+
+\DeclareDelimFormat{nameyeardelim}{\addspace}
+\DeclareDelimFormat{nonameyeardelim}{\addspace}
+\DeclareDelimFormat{multicitedelim}{\addsemicolon\space}
+\DeclareDelimFormat{postnotedelim}{\addcomma\space}
+\DeclareFieldFormat{postnote}{#1}
+\DeclareFieldFormat{multipostnote}{#1}
+\DeclareFieldFormat{volcitepages}{#1}
+
+% 3–4 tekijää: ensimmäisellä kerralla kaikki nimet, sen jälkeen "Ensimmäinen ym.".
+% Yli 4 tekijää: "ym." heti (maxcitenames=4).
+\DeclareNameFormat{labelname}{%
+  \ifboolexpr{test {\ifciteseen} and test {\ifnumgreater{\value{listtotal}}{2}}}
+    {\ifnumequal{\value{listcount}}{1}
+       {\usebibmacro{name:family}
+          {\namepartfamily}{\namepartgiven}{\namepartprefix}{\namepartsuffix}%
+        \printdelim{andothersdelim}\bibstring{andothers}}
+       {}}
+    {\usebibmacro{name:family}
+       {\namepartfamily}{\namepartgiven}{\namepartprefix}{\namepartsuffix}%
+     \usebibmacro{name:andothers}}}
+
+% Saman tekijän saman vuoden julkaisut: 2001a, 2001b (ei 2001a, b)
+\renewbibmacro*{cite:extradate}{%
+  \setunit{\compcitedelim}%
+  \usebibmacro{cite:labeldate+extradate}}
+
+% Lait: (Sosiaalihuoltolaki 1301/2014), direktiivit: (Direktiivi 2012/27/EU)
+\renewbibmacro*{cite:label}{%
+  \iffieldundef{label}
+    {\printtext[bibhyperref]{%
+       \printfield[citetitle]{labeltitle}%
+       \ifentrytype{legislation}
+         {\iffieldundef{number}{}{\addspace\thefield{number}/\thefield{year}}}
+         {}}}
+    {\printtext[bibhyperref]{\printfield{label}}}}
+\renewbibmacro*{cite:labeldate+extradate}{%
+  \ifentrytype{legislation}
+    {}
+    {\iffieldundef{labelyear}
+       {}
+       {\printtext[bibhyperref]{\printlabeldateextra}}}}
+
+% Kappaleen päättävä viite: (Kekäle & Puusa 2020, 41–43.)
+\DeclareCiteCommand{\lviite}[\mkbibparens]
+  {\usebibmacro{cite:init}%
+   \usebibmacro{prenote}}
+  {\usebibmacro{citeindex}%
+   \usebibmacro{cite}}
+  {}
+  {\usebibmacro{postnote}%
+   \setunit{}%
+   \addperiod}
+
+% Pelkkä vuosi sulkeissa taivutetun nimen perään: Hannikaisen (2020) mukaan
+\newcommand*{\vuosi}{\parencite*}
+
+\endinput

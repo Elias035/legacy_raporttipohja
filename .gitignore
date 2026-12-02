@@ -1,0 +1,35 @@
+# Käännöksen tulokset (latexmk kirjoittaa kaiken tänne)
+build/
+
+# LaTeXin aputiedostot, jos käännetään ilman latexmk:ta
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.lol
+*.lokv
+*.lokd
+*.synctex.gz
+*.synctex(busy)
+*.xdv
+/opinnaytetyo.pdf
+
+# Editori
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+
+# Käyttöjärjestelmä ja OneDrive
+desktop.ini
+Thumbs.db
+.DS_Store
+~$*

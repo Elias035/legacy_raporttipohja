@@ -1,0 +1,34 @@
+{
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk (LuaLaTeX + biber)",
+      "tools": ["latexmk"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk",
+      "command": "latexmk",
+      "args": ["%DOC%"],
+      "env": {}
+    }
+  ],
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.rootFile.useSubFile": false,
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.autoClean.run": "never",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.view.pdf.tab.editorGroup": "right",
+  "[latex]": {
+    "editor.wordWrap": "on"
+  },
+  "[bibtex]": {
+    "editor.wordWrap": "on"
+  },
+  "search.exclude": {
+    "build/**": true
+  },
+  "files.encoding": "utf8",
+  "files.eol": "\n"
+}

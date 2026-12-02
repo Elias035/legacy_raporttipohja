@@ -1,0 +1,300 @@
+%% tamk.bbx – TAMKin lähdeluettelotyyli (Kirjallisen raportoinnin opas E ja G)
+%%
+%% Esimerkki: Haapakoski, K., Niemelä, A. & Yrjölä, E. 2020. Läsnä etänä.
+%%            Seitsemän oppituntia tulevaisuuden työelämästä. Helsinki: Alma Talent.
+\ProvidesFile{tamk.bbx}[2026/12/02 v1.0 TAMK]
+
+\RequireBibliographyStyle{authoryear}
+
+\ExecuteBibliographyOptions{
+  giveninits=true,
+  uniquename=false,
+  uniquelist=false,
+  maxbibnames=999,
+  minbibnames=999,
+  maxcitenames=4,
+  mincitenames=1,
+  dashed=false,
+  labeldateparts=true,
+  sorting=ynt,
+  date=short,
+  urldate=short,
+  datezeros=false,
+  isbn=false,
+  doi=true,
+  url=true,
+  eprint=false,
+}
+
+% Viittauksissa vuosi, ei vuotta -> n.d.
+\DeclareLabeldate{\field{date}\field{year}\literal{nodate}}
+\DeclareLabelname{\field{shortauthor}\field{author}\field{shorteditor}\field{editor}}
+\DeclareLabeltitle{\field{shorttitle}\field{title}}
+
+\DefineBibliographyStrings{finnish}{
+  andothers  = {ym\adddot},
+  nodate     = {n\adddot d\adddot},
+  urlseen    = {Viitattu},
+  in         = {Teoksessa},
+  editor     = {toim\adddot},
+  editors    = {toim\adddot},
+  translator = {suom\adddot},
+  translators= {suom\adddot},
+  edition    = {painos},
+}
+
+% --- Nimet: Sukunimi, E., Toinen, T. & Kolmas, K. ---------------------------
+\DeclareNameAlias{sortname}{family-given}
+\DeclareNameAlias{default}{family-given}
+\renewcommand*{\revsdnamepunct}{\addcomma}
+\DeclareDelimFormat{multinamedelim}{\addcomma\space}
+\DeclareDelimFormat{finalnamedelim}{\addspace\&\space}
+\DeclareDelimFormat[textcite]{finalnamedelim}{\addspace ja\space}
+\DeclareDelimFormat{andothersdelim}{\addspace}
+
+% --- Kenttien muotoilut: ei kursiivia eikä lainausmerkkejä -------------------
+\DeclareFieldFormat*{title}{#1}
+\DeclareFieldFormat*{subtitle}{#1}
+\DeclareFieldFormat*{citetitle}{#1}
+\DeclareFieldFormat*{journaltitle}{#1}
+\DeclareFieldFormat*{booktitle}{#1}
+\DeclareFieldFormat*{booksubtitle}{#1}
+\DeclareFieldFormat{labeltitle}{#1}
+\DeclareFieldFormat{type}{#1}
+\DeclareFieldFormat{authortype}{#1}
+\DeclareFieldFormat{howpublished}{#1}
+\DeclareFieldFormat{pages}{\mknormrange{#1}}
+\DeclareFieldFormat{edition}{%
+  \ifinteger{#1}{#1\adddot\space\bibstring{edition}}{#1}}
+\DeclareFieldFormat{url}{\url{#1}\nopunct}
+\DeclareFieldFormat{doi}{\url{https://doi.org/#1}\nopunct}
+\renewcommand*{\subtitlepunct}{\addperiod\space}
+\renewcommand*{\newunitpunct}{\addperiod\space}
+
+% Listat (esim. institution = {Tutkinto-ohjelma and Korkeakoulu})
+% pisteillä erotettuina.
+\DeclareListFormat{tamk:pisteet}{%
+  #1\ifnumless{\value{listcount}}{\value{liststop}}{\addperiod\space}{}}
+
+% --- Luettelon ulkoasu: ei riippuvaa sisennystä, tyhjä rivi lähteiden välissä
+\setlength{\bibhang}{0pt}
+\setlength{\bibitemsep}{13.8pt}
+\setlength{\bibparsep}{0pt}
+\defbibenvironment{bibliography}
+  {\list{}{%
+     \setlength{\leftmargin}{\bibhang}%
+     \setlength{\itemindent}{-\leftmargin}%
+     \setlength{\itemsep}{\bibitemsep}%
+     \setlength{\parsep}{\bibparsep}%
+     \setlength{\topsep}{0pt}%
+     \setlength{\partopsep}{0pt}}}
+  {\endlist}
+  {\item}
+
+% --- Rakennuspalikat ---------------------------------------------------------
+\newtoggle{tamk:otsikkoalussa}
+\AtEveryBibitem{\togglefalse{tamk:otsikkoalussa}}
+
+% Vuosi ja a/b-kirjain; ilman vuotta "n.d." (pienellä myös pisteen jälkeen)
+\newbibmacro*{tamk:vuosi}{%
+  \iffieldequals{labeldatesource}{\tamk@nodate}
+    {\printtext{n\adddot d\adddot}\printfield{extradate}}
+    {\printlabeldateextra}}
+\def\tamk@nodate{nodate}
+
+% Alku: tekijät tai toimittajat tai otsikko, sitten vuosi.
+\newbibmacro*{tamk:alku}{%
+  \ifnameundef{author}
+    {\ifnameundef{editor}
+       {\printfield{title}%
+        \setunit{\subtitlepunct}\printfield{subtitle}%
+        \toggletrue{tamk:otsikkoalussa}%
+        \newunit\usebibmacro{tamk:vuosi}}
+       {\printnames{editor}%
+        \setunit{\addspace}\printtext{(\bibstring{editor})}%
+        \setunit{\addspace}\usebibmacro{tamk:vuosi}}}
+    {\printnames{author}%
+     \setunit{\addspace}\printfield{authortype}%
+     \newunit\usebibmacro{tamk:vuosi}}%
+  \newunit}
+
+\newbibmacro*{tamk:otsikko}{%
+  \iftoggle{tamk:otsikkoalussa}
+    {}
+    {\printfield{title}%
+     \setunit{\subtitlepunct}\printfield{subtitle}}%
+  \newunit}
+
+\newbibmacro*{tamk:sarja}{%
+  \printfield{series}%
+  \setunit*{\addspace}\printfield{number}%
+  \newunit}
+
+\newbibmacro*{tamk:kustantaja}{%
+  \printlist{location}%
+  \iflistundef{publisher}
+    {}
+    {\setunit*{\addcolon\space}\printlist{publisher}}%
+  \newunit}
+
+% Viitattu-päivä, käyttöoikeus ja DOI tai URL (DOI ensisijainen)
+\DeclareFieldFormat{urldate}{\bibstring{urlseen}\space#1}
+\DefineBibliographyExtras{finnish}{\protected\def\bibdatesep{.}}
+\urlstyle{same}
+
+\newbibmacro*{tamk:verkko}{%
+  \iffieldundef{urlyear}
+    {}
+    {\newunit\printurldate}%
+  \ifkeyword{kayttooikeus}
+    {\newunit\printtext{Vaatii käyttöoikeuden}}
+    {}%
+  \iffieldundef{doi}
+    {\newunit\printfield{url}}
+    {\newunit\printfield{doi}}}
+
+% --- Lähdetyypit -------------------------------------------------------------
+% Kirja (myös e-kirja ja äänikirja: type = {E-kirja} / {Äänikirja})
+\DeclareBibliographyDriver{book}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{tamk:alku}%
+  \usebibmacro{tamk:otsikko}%
+  \printfield{type}\newunit
+  \printfield{edition}\newunit
+  \usebibmacro{tamk:sarja}%
+  \ifnameundef{translator}
+    {}
+    {\printnames{translator}%
+     \setunit{\addspace}\printtext{(\bibstring{translator})}%
+     \setunit{\addspace}}%
+  \usebibmacro{tamk:kustantaja}%
+  \usebibmacro{tamk:verkko}%
+  \usebibmacro{finentry}}
+
+% Kokoomateoksen artikkeli: ... Teoksessa Toimittaja, A. (toim.) Teos. ...
+\DeclareBibliographyDriver{incollection}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{tamk:alku}%
+  \usebibmacro{tamk:otsikko}%
+  \printtext{\bibstring{in}}%
+  \setunit{\addspace}%
+  \ifnameundef{editor}
+    {}
+    {\printnames{editor}%
+     \setunit{\addspace}\printtext{(\bibstring{editor})}%
+     \setunit{\addspace}}%
+  \printfield{booktitle}%
+  \setunit{\subtitlepunct}\printfield{booksubtitle}\newunit
+  \printfield{type}\newunit
+  \printfield{edition}\newunit
+  \usebibmacro{tamk:sarja}%
+  \printlist{location}%
+  \iflistundef{publisher}{}{\setunit*{\addcolon\space}\printlist{publisher}}%
+  \setunit{\addcomma\space}\printfield{pages}%
+  \usebibmacro{tamk:verkko}%
+  \usebibmacro{finentry}}
+\DeclareBibliographyAlias{inbook}{incollection}
+
+% Lehtiartikkeli: Lehti 10 (1), 21–26.  /  Lehti 5/2010, 5.  /  Uutiset 7.3.2021.
+\DeclareBibliographyDriver{article}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{tamk:alku}%
+  \usebibmacro{tamk:otsikko}%
+  \printfield{journaltitle}%
+  \setunit*{\addspace}\printfield{volume}%
+  \iffieldundef{volume}
+    {\setunit*{\addspace}\printfield{number}}
+    {\setunit*{\addspace}\printfield[parens]{number}}%
+  \iffieldundef{day}
+    {}
+    {\setunit*{\addspace}\printdate}%
+  \setunit{\addcomma\space}\printfield{pages}%
+  \usebibmacro{tamk:verkko}%
+  \usebibmacro{finentry}}
+
+% Verkkosivu: ... Julkaisija. Verkkosivu. Viitattu ... URL
+\DeclareBibliographyDriver{online}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{tamk:alku}%
+  \usebibmacro{tamk:otsikko}%
+  \printlist{organization}\newunit
+  \printlist{publisher}\newunit
+  \iffieldundef{type}{\printtext{Verkkosivu}}{\printfield{type}}%
+  \usebibmacro{tamk:verkko}%
+  \usebibmacro{finentry}}
+
+% Opinnäyte: ... Tutkinto-ohjelma. Korkeakoulu. Opinnäytetyö. Viitattu ... URL
+\DeclareBibliographyDriver{thesis}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{tamk:alku}%
+  \usebibmacro{tamk:otsikko}%
+  \printlist[tamk:pisteet]{institution}\newunit
+  \usebibmacro{tamk:sarja}%
+  \iffieldundef{type}{\printtext{Opinnäytetyö}}{\printfield{type}}%
+  \usebibmacro{tamk:verkko}%
+  \usebibmacro{finentry}}
+
+% Raportti tai julkaisusarjan julkaisu
+\DeclareBibliographyDriver{report}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{tamk:alku}%
+  \usebibmacro{tamk:otsikko}%
+  \usebibmacro{tamk:sarja}%
+  \printfield{type}\newunit
+  \printlist{location}%
+  \iflistundef{institution}
+    {\iflistundef{publisher}{}{\setunit*{\addcolon\space}\printlist{publisher}}}
+    {\setunit*{\addcolon\space}\printlist{institution}}%
+  \newunit
+  \usebibmacro{tamk:verkko}%
+  \usebibmacro{finentry}}
+
+% Standardi: author = {{SFS 5989}} -> SFS 5989. 2012. Otsikko. Helsinki: SFS.
+\DeclareBibliographyDriver{standard}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{tamk:alku}%
+  \usebibmacro{tamk:otsikko}%
+  \printlist{location}%
+  \iflistundef{organization}
+    {\iflistundef{publisher}{}{\setunit*{\addcolon\space}\printlist{publisher}}}
+    {\setunit*{\addcolon\space}\printlist{organization}}%
+  \newunit
+  \usebibmacro{tamk:verkko}%
+  \usebibmacro{finentry}}
+
+% Laki ja asetus (number annettu): Sosiaalihuoltolaki 30.12.2014/1301.
+% EU-direktiivi (ei numeroa):     Direktiivi 2012/27/EU. Otsikko. Lehti 14.11.2012.
+\DeclareBibliographyDriver{legislation}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \printfield{title}%
+  \iffieldundef{number}
+    {\newunit\printfield{subtitle}%
+     \newunit\printfield{journaltitle}%
+     \setunit*{\addspace}\printdate}
+    {\setunit{\addspace}\printtext{\printdate/\printfield{number}}}%
+  \newunit
+  \usebibmacro{tamk:verkko}%
+  \usebibmacro{finentry}}
+
+% Muut: luennot, haastattelut, sähköpostit (howpublished kertoo lajin)
+\DeclareBibliographyDriver{misc}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{tamk:alku}%
+  \usebibmacro{tamk:otsikko}%
+  \printfield{howpublished}\newunit
+  \printfield{type}\newunit
+  \printlist{organization}\newunit
+  \printlist{location}\newunit
+  \usebibmacro{tamk:verkko}%
+  \usebibmacro{finentry}}
+
+\endinput
