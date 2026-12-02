@@ -159,6 +159,53 @@ Muut tyypit: `@article` (lehtiartikkeli, kentät `journaltitle`, `volume`, `numb
 - `\documentclass[tumma]{tamk-opinnaytetyo}` on tumma luonnostila: vaalea teksti tummanharmaalla pohjalla, eikä kansilehdellä ole logoja. Tila on tarkoitettu vain näytöllä lukemiseen kirjoittamisen aikana, joten poista optio ennen lopullista käännöstä. Valkoisella pohjalla olevat kuvat jäävät valkoisiksi. Optiot yhdistetään pilkulla: `[tumma,desimaalipiste]`.
 - **Saavutettava (tagattu) PDF:** poista päätiedoston ensimmäiseltä riviltä `\DocumentMetadata{…}` kommenttimerkki. Rivin on oltava ennen `\documentclass`-riviä. Toiminto on LaTeXin uusi ja kokeellinen ominaisuus. Muista silloin myös kuvien `alt`-tekstit.
 
+## Kurssityöt ja muut raportit
+
+Samalla pohjalla voi kirjoittaa kurssitöitä, harjoitustöitä ja muita raportteja. Niissä ei ole tiivistelmää eikä abstractia, ja kansilehdellä lukee OPINNÄYTETYÖ-sanan sijaan asiakirjan tyyppi ja opintojakso. Päätiedosto on `raportti.tex`, jossa on valmiina luokan optio `raportti` ja komennot:
+
+| Komento | Merkitys |
+|---|---|
+| `\tyyppi{Harjoitustyö}` | kansilehden asiakirjatyyppi, tulostuu isoin kirjaimin; oletus Raportti |
+| `\opintojakso{Fysiikka 1}{5N00XX00}` | kansilehdellä "Fysiikka 1 (5N00XX00)"; koodin voi jättää tyhjäksi: `{}` |
+
+Kaikki muu (tekijät, tutkinto-ohjelma, luvut, kuvat, lähteet, liitteet, optiot `valmis`, `tumma` ja `desimaalipiste`) toimii kuten opinnäytetyössä.
+
+### Uusi projekti
+
+Jokainen raportti on oma kansionsa, jossa on oma kopio tyylitiedostoista. Projekti kääntyy siis itsenäisesti eikä riipu tästä pohjasta.
+
+1. **Kerran:** aja alla oleva komento. Ensimmäisellä kerralla se luo tiedoston `omat-tiedot.tex` ja pysähtyy. Täytä siihen nimesi, tutkinto-ohjelmasi ja suuntautumisesi. Tiedosto ei mene versionhallintaan, ja sen sisältö kopioidaan jokaiseen uuteen projektiin.
+2. **Joka kerta:** VS Codessa tässä kansiossa *Ctrl+Shift+P → Tasks: Run Task → Uusi kurssityö*, tai päätteessä:
+
+   ```
+   powershell -ExecutionPolicy Bypass -File uusi-projekti.ps1 -Kohde D:\kurssit\fysiikka-lab1 -Opintojakso "Fysiikka 1" -Koodi 5N00XX00
+   ```
+
+   Valinnaiset parametrit: `-Otsikko`, `-Tyyppi`, `-Opintojakso`, `-Koodi`. Uusi kansio aukeaa VS Codeen, ja `raportti.tex` kääntyy tallennettaessa tiedostoon `build/raportti.pdf`.
+
+### Ryhmätyö
+
+Lisää uutta projektia luodessa valitsin `-GitHub` (VS Coden tehtävässä *kyllä*). Skripti tekee kansiosta git-repon, luo siitä **yksityisen** GitHub-repon ja kutsuu jäsenet:
+
+```
+powershell -ExecutionPolicy Bypass -File uusi-projekti.ps1 -Kohde D:\kurssit\ryhmatyo -GitHub -Jasenet kayttaja1,kayttaja2
+```
+
+- Jokainen raportti on oma repo, joten kukin ryhmä näkee vain oman raporttinsa.
+- Lisää muiden tekijöiden `\tekija`-rivit itse tiedostoon `raportti.tex`.
+- Edellyttää GitHub CLI:tä. Asenna ja kirjaudu kerran: `winget install GitHub.cli` ja `gh auth login`.
+- Myöhemmin jäsenen voi lisätä GitHubissa: *Settings → Collaborators → Add people*.
+
+### Tyylin päivittäminen projekteihin
+
+Uudet ominaisuudet (esimerkiksi uusi kuvatyyppi) lisätään tämän pohjan tiedostoon `tyyli/tamk-opinnaytetyo.cls`. Nosta samalla `\ProvidesClass`-rivin versionumeroa. Päivitys viedään projekteihin komennolla:
+
+```
+powershell -ExecutionPolicy Bypass -File paivita-tyyli.ps1 D:\kurssit\*
+```
+
+tai tehtävällä *Päivitä tyyli projekteihin*. Skripti korvaa kunkin projektin `tyyli/`-kansion ja tulostaa version vanha → uusi. Se ei koske muihin tiedostoihin, ja kansiot, jotka eivät ole projekteja, ohitetaan. Projekti, jota ei päivitetä, kääntyy edelleen vanhalla tyylillä. Ryhmätyössä päivitys commitoidaan ja pushataan kuten muutkin muutokset.
+
 ## Git
 
 Tiedostot `.gitignore` ja `.gitattributes` ovat valmiina. Versionhallintaan menevät vain lähdetiedostot, ja kansio `build/` sekä LaTeXin väliaikaiset tiedostot jätetään pois.

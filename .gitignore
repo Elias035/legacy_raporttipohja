@@ -21,6 +21,10 @@ build/
 *.synctex(busy)
 *.xdv
 /opinnaytetyo.pdf
+/raportti.pdf
+
+# Omat tiedot (uusi-projekti.ps1), eivät kuulu julkiseen pohjaan
+/omat-tiedot.tex
 
 # Editori
 .vscode/*

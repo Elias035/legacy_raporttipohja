@@ -1,0 +1,42 @@
+% TAMKin kurssityö tai muu raportti – pääteksti
+% Sama pohja kuin opinnäytetyössä, mutta ilman tiivistelmää ja abstractia.
+% Kansilehdellä on asiakirjan tyyppi ja opintojakso. Ohjeet: README.md
+%
+% Täytettävät kohdat on merkitty \tayta{...}. Korvaa koko \tayta{...} omalla
+% tekstilläsi. Jäljellä olevat kohdat näkyvät käännösvaroituksina.
+%
+% Saavutettava (tagattu) PDF: poista kommenttimerkki seuraavalta riviltä.
+% \DocumentMetadata{lang=fi, pdfversion=2.0, pdfstandard=ua-2, tagging=on}
+\documentclass[raportti]{tamk-opinnaytetyo}
+% Muut optiot kuten opinnäytetyössä: desimaalipiste, tumma, valmis
+% (optiot yhdistetään pilkulla: [raportti,valmis])
+
+% ---------------------------------------------------------------- tietolohko
+\otsikko{\tayta{Raportin nimi}}
+% \alaotsikko{Alaotsikko}
+\tyyppi{Raportti}                  % esim. Harjoitustyö, Oppimistehtävä
+\opintojakso{\tayta{Opintojakson nimi}}{\tayta{KOODI}} % koodin voi jättää tyhjäksi: {}
+% >>> omat tiedot
+\tekija{\tayta{Etunimi}}{\tayta{Sukunimi}}     % yksi rivi jokaista tekijää kohti
+\tutkintoohjelma{\tayta{Tutkinto-ohjelman nimi}}
+\suuntautuminen{\tayta{Suuntautumispolun nimi}} % poista, jos ei suuntautumista
+% <<< omat tiedot
+% \pvm{3}{2026}    % kuukausi ja vuosi ovat oletuksena käännöspäivän mukaiset
+
+\addbibresource{lahteet.bib}
+% ---------------------------------------------------------------------------
+
+\begin{document}
+
+\kansilehti
+% \include{alku/tekoaly}   % jos opintojakso vaatii tekoälyilmoituksen
+\sisallysluettelo
+
+\include{luvut/01-johdanto}
+
+\lahdeluettelo
+
+% \appendix
+% \include{liitteet/liite-01}
+
+\end{document}

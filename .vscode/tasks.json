@@ -23,6 +23,55 @@
       "command": "latexmk",
       "args": ["-C"],
       "problemMatcher": []
+    },
+    {
+      "label": "Uusi kurssityö",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
+        "& '${workspaceFolder}\\uusi-projekti.ps1' -Kohde '${input:kohde}' ${input:github} -Jasenet '${input:jasenet}'"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Päivitä tyyli projekteihin",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
+        "& '${workspaceFolder}\\paivita-tyyli.ps1' '${input:projektit}'"
+      ],
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "kohde",
+      "type": "promptString",
+      "description": "Uuden projektin kansio, esim. D:\\kurssit\\fysiikka-lab1"
+    },
+    {
+      "id": "github",
+      "type": "pickString",
+      "description": "Luodaanko yksityinen GitHub-repo?",
+      "options": [
+        { "label": "ei", "value": "" },
+        { "label": "kyllä", "value": "-GitHub" }
+      ],
+      "default": ""
+    },
+    {
+      "id": "jasenet",
+      "type": "promptString",
+      "description": "Ryhmän jäsenet GitHub-käyttäjäniminä pilkulla eroteltuna (tyhjä = ei ketään)",
+      "default": ""
+    },
+    {
+      "id": "projektit",
+      "type": "promptString",
+      "description": "Päivitettävät projektit, esim. D:\\kurssit\\* (useita pilkulla eroteltuna)",
+      "default": "D:\\kurssit\\*"
     }
   ]
 }

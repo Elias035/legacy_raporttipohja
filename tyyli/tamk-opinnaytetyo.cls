@@ -6,14 +6,18 @@
 %% Tätä tiedostoa ei tarvitse muokata opinnäytettä kirjoitettaessa.
 %% Käyttöohje: README.md.
 \NeedsTeXFormat{LaTeX2e}[2024/06/01]
-\ProvidesClass{tamk-opinnaytetyo}[2026/12/02 v1.0 TAMKin opinnaytetyopohja]
+\ProvidesClass{tamk-opinnaytetyo}[2026/12/02 v1.1 TAMKin opinnaytetyopohja]
 
 % ---------------------------------------------------------------------------
 % Optiot
 %   desimaalipiste   \num, \qty ja S-sarakkeet desimaalipisteellä (oletus: pilkku)
 %   tumma            vaalea teksti tummalla pohjalla (vain luonnoksiin)
 %   valmis           lopullinen versio: jäljellä oleva \tayta{...} on virhe
+%   raportti         kurssityö tai muu raportti: kansilehdellä \tyyppi ja
+%                    \opintojakso opinnäytetyön sijaan
 % ---------------------------------------------------------------------------
+\newif\iftamk@raportti
+\DeclareOption{raportti}{\tamk@raporttitrue}
 \newif\iftamk@desimaalipiste
 \DeclareOption{desimaalipiste}{\tamk@desimaalipistetrue}
 \newif\iftamk@tumma
@@ -183,6 +187,14 @@
 \newcommand\asiasanat[1]{\gdef\tamk@asiasanat{#1}}
 \newcommand\keywords[1]{\gdef\tamk@keywords{#1}}
 \newcommand\pvm[2]{\gdef\tamk@kk{#1}\gdef\tamk@vuosi{#2}}
+
+% Raportti-option tiedot: \tyyppi{Harjoitustyö}, \opintojakso{Nimi}{KOODI}
+\def\tamk@tyyppi{Raportti}
+\def\tamk@opintojakso{\tayta{Opintojakson nimi}}
+\newcommand\tyyppi[1]{\gdef\tamk@tyyppi{#1}}
+\newcommand\opintojakso[2]{%
+  \ifx\relax#2\relax\gdef\tamk@opintojakso{#1}%
+  \else\gdef\tamk@opintojakso{#1 (#2)}\fi}
 
 \newcommand\tamk@kuukausi{\ifcase\tamk@kk\or
   Tammikuu\or Helmikuu\or Maaliskuu\or Huhtikuu\or Toukokuu\or Kesäkuu\or
@@ -369,7 +381,12 @@
 \newcommand\tamk@kansialaosa{%
   \vtop{\hsize=15cm\parindent\z@\parskip\z@\raggedright\setstretch{1}%
     \color{tamkteksti}\normalsize
-    OPINNÄYTETYÖ\par
+    \iftamk@raportti
+      \MakeUppercase{\tamk@tyyppi}\par
+      \tamk@opintojakso\par
+    \else
+      OPINNÄYTETYÖ\par
+    \fi
     \tamk@kuukausi\ \tamk@vuosi\par
     \vskip\tamk@yksirivi
     \tamk@tutkintoohjelma\par
@@ -715,7 +732,8 @@
   \hypersetup{
     pdftitle={\tamk@otsikko},
     pdfauthor={\tamk@tekijatpdf},
-    pdfsubject={Opinnäytetyö, Tampereen ammattikorkeakoulu},
+    pdfsubject={\iftamk@raportti\tamk@tyyppi, \tamk@opintojakso\else
+      Opinnäytetyö\fi, Tampereen ammattikorkeakoulu},
     pdfkeywords={\tamk@asiasanat}}}
 
 \endinput
