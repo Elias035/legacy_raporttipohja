@@ -4,9 +4,16 @@ LaTeX-pohja, joka vastaa TAMKin Word-raporttipohjaa (`2024_raporttipohja_300925.
 
 ## Vaatimukset
 
-- TeX Live tai MiKTeX, jossa on LuaLaTeX, biber ja latexmk
+- LaTeX-jakelu, jossa on LuaLaTeX, biber ja latexmk. Suositus on TeX Live (<https://tug.org/texlive/>), jolla pohja on kehitetty ja testattu. MiKTeX toimii myös.
 - Fontit Arial, Cambria Math ja Consolas, jotka tulevat Windowsin ja Officen mukana. Jos niitä ei ole, pohja käyttää korvaavia fontteja (Liberation Sans tai TeX Gyre Heros, Latin Modern Math, DejaVu Sans Mono).
 - Suositus: VS Code ja LaTeX Workshop -laajennus
+
+## Aloitus
+
+1. Hae pohja: GitHubissa *Use this template* tai *Code → Download ZIP*, tai `git clone`.
+2. Avaa kansio VS Codessa (*File → Open Folder*) ja tallenna `opinnaytetyo.tex`, jolloin työ kääntyy.
+3. Täytä tietolohko päätiedoston alussa, ja korvaa muut punaiset `[…]`-kohdat omalla tekstilläsi (ks. *Täytettävät kohdat*).
+4. Kirjoita lukuja kansioon `luvut/` ja lisää ne päätiedostoon (ks. *Kansiot*).
 
 ## Kääntäminen
 
@@ -80,8 +87,29 @@ Kirjoita tavallista LaTeXia. Pohja muotoilee tekstin TAMKin ohjeiden mukaiseksi.
 - **Otsikot:** `\chapter`, `\section` ja `\subsection` tuottavat numeroidut otsikot. `\paragraph{…}` tuottaa kappaleotsikon, jota ei numeroida eikä näytetä sisällysluettelossa.
 - **Luettelot:** `itemize` ja `enumerate`.
 - **Pitkät lainaukset:** `quote`. Tutkimusaineiston lainaus kursivoidaan kirjoittamalla `\begin{quote}\itshape …`.
-- **Taulukot:** `table`-ympäristö. Otsikko on taulukon yläpuolella, ja rivien väli ja ruudukko tulevat pohjasta. Desimaaliluvut kirjoitetaan pisteellä, ja `S`-sarake tasaa ne. Esimerkki on alkuperäisen pohjan tiedostossa `luvut/02-teoria.tex` (`git show 0ff760d:luvut/02-teoria.tex`).
-- **Kuvat:** valokuvat ja kuvankaappaukset kirjoitetaan `kuva`-ympäristöön (KUVA 1.). Kaaviot ja kuvaajat kirjoitetaan `kuvio`-ympäristöön (KUVIO 1.). Molemmat toimivat kuten `figure`, ja otsikko tulee kuvan alle. Kuvaajan nimi kirjoitetaan otsikkoon: `(Kuva: Etunimi Sukunimi 2024)`. Anna jokaiselle kuvalle vaihtoehtoinen teksti, esimerkiksi `\includegraphics[width=12cm, alt={Kuvaus}]{…}`.
+- **Taulukot:** `table`-ympäristö. Otsikko on taulukon yläpuolella, ja rivien väli ja ruudukko tulevat pohjasta. Desimaaliluvut kirjoitetaan pisteellä, ja `S`-sarake tasaa ne. Lisää esimerkkejä: [esimerkkipohjan luku](https://github.com/Elias035/TAMK_raporttipohja_LaTeX_2024/blob/0ff760d/luvut/02-teoria.tex).
+
+  ```latex
+  \begin{table}[htbp]
+    \caption{Aineiden pH-arvoja}
+    \label{taulukko:ph}
+    \begin{tabularx}{\linewidth}{|l|X|S[table-format=2.1]|}
+      \hline
+      Nro & Aine  & {pH} \\ \hline
+      1   & maito & 6.2  \\ \hline
+      2   & saippua & 9.8 \\ \hline
+    \end{tabularx}
+  \end{table}
+  ```
+- **Kuvat:** valokuvat ja kuvankaappaukset kirjoitetaan `kuva`-ympäristöön (KUVA 1.). Kaaviot ja kuvaajat kirjoitetaan `kuvio`-ympäristöön (KUVIO 1.). Molemmat toimivat kuten `figure`, ja otsikko tulee kuvan alle. Kuvaajan nimi kirjoitetaan otsikkoon: `(Kuva: Etunimi Sukunimi 2024)`. Anna jokaiselle kuvalle vaihtoehtoinen teksti `alt`-avaimella. Kuvatiedosto on tässä `kuvat/02-luvun-nimi/kaavio.png`:
+
+  ```latex
+  \begin{kuvio}[htbp]
+    \includegraphics[width=12cm, alt={Kaavion sisällön kuvaus}]{02-luvun-nimi/kaavio}
+    \caption{Kaavion otsikko}
+    \label{kuvio:kaavio}
+  \end{kuvio}
+  ```
 - **Ohjelmakoodi:** `koodi`-ympäristö (KOODI 1.), jonka sisällä on `lstlisting` tai `\lstinputlisting`. Lyhyt koodi tekstin seassa kirjoitetaan komennolla `\lstinline{…}`.
 - **Yhtälöt:** `equation` tuottaa numeroidun yhtälön ja `equation*` numeroimattoman. Luvut ja yksiköt kirjoitetaan `siunitx`-paketin komennoilla `\qty{22.5}{\volt}` ja `\num{1234.5}`. Lähteeseen kirjoitetaan aina desimaalipiste, ja pohja tulostaa pilkun. Pystyt d, e ja i: `\dd`, `\ee`, `\ii`.
 - **Erityissanasto:** tiedostossa `alku/lyhenteet.tex` on ympäristö `\begin{lyhenteet}{Erityissanasto}` tai `{Lyhenteet ja termit}`, jonka sisällä kukin termi kirjoitetaan muodossa `\item[lyhenne] selitys`. Jos sanastoa ei tarvita, poista tiedosto ja sen `\include`-rivi.
@@ -101,7 +129,20 @@ Kirjoita tavallista LaTeXia. Pohja muotoilee tekstin TAMKin ohjeiden mukaiseksi.
 
 Kolmen tai neljän tekijän lähteessä kaikki nimet näkyvät ensimmäisessä viitteessä ja myöhemmin muoto "Haapakoski ym.". Kun tekijöitä on yli neljä, muotoa "ym." käytetään heti. Saman tekijän saman vuoden julkaisut erotetaan muodolla 2020a, 2020b, ja jos vuosi puuttuu, tulostuu n.d.
 
-Lähdeluettelo tulostuu komennolla `\lahdeluettelo`, ja siihen tulevat vain ne lähteet, joihin tekstissä viitataan. Tiedoston `lahteet.bib` alussa on ohjeet ja esimerkki jokaisesta lähdetyypistä. Tärkeimmät:
+Lähdeluettelo tulostuu komennolla `\lahdeluettelo`, ja siihen tulevat vain ne lähteet, joihin tekstissä viitataan. Jokainen lähde kirjoitetaan tiedostoon `lahteet.bib` omana merkintänään. Avain (tässä `korpela2018`) on oma valintasi, ja sillä lähteeseen viitataan tekstissä:
+
+```bibtex
+@book{korpela2018,
+  author    = {Korpela, A. and Toinen, B.},
+  year      = {2018},
+  title     = {Teoksen nimi},
+  subtitle  = {Alaotsikko},
+  location  = {Tampere},
+  publisher = {Kustantaja},
+}
+```
+
+Muut tyypit: `@article` (lehtiartikkeli, kentät `journaltitle`, `volume`, `number`, `pages`), `@incollection` (artikkeli kokoomateoksessa, kentät `editor` ja `booktitle`), `@online` (verkkosivu, kentät `url` ja `urldate`), `@report` (raportti tai julkaisusarja, kentät `series` ja `number`). Esimerkki jokaisesta tyypistä: [esimerkkipohjan lahteet.bib](https://github.com/Elias035/TAMK_raporttipohja_LaTeX_2024/blob/0ff760d/lahteet.bib). Tärkeimmät erikoistapaukset:
 
 - **Yhteisö tekijänä:** `author = {{Sosped-säätiö}}` (kaksinkertaiset aaltosulkeet).
 - **Verkkolähde:** `urldate = {2022-09-12}` tuottaa merkinnän "Viitattu 12.9.2022."
@@ -121,14 +162,6 @@ Lähdeluettelo tulostuu komennolla `\lahdeluettelo`, ja siihen tulevat vain ne l
 ## Git
 
 Tiedostot `.gitignore` ja `.gitattributes` ovat valmiina. Versionhallintaan menevät vain lähdetiedostot, ja kansio `build/` sekä LaTeXin väliaikaiset tiedostot jätetään pois.
-
-**Älä pidä git-repositoriota OneDrive-kansiossa.** OneDrive synkronoi `.git`-kansion tiedostoja yksitellen, ja se voi rikkoa repositorion. Suositeltu tapa:
-
-1. Kopioi pohja OneDriven ulkopuolelle, esimerkiksi kansioon `C:\opinnaytetyo`.
-2. Aja siellä `git init`.
-3. Käytä varmuuskopiona etärepositoriota, esimerkiksi GitHubia tai GitLabia, ja tee push säännöllisesti.
-
-Jos kansion on pakko olla OneDrivessa, keskeytä synkronointi gitin käytön ajaksi.
 
 ## Tunnetut rajoitukset
 
