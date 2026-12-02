@@ -1,30 +1,32 @@
-%% tamk-opinnaytetyo.cls
-%% TAMKin opinnäytetyöpohja LaTeXille (LuaLaTeX + biber).
+%% tamk-raportti-2024.cls
+%% TAMKin raporttipohja LaTeXille (LuaLaTeX + biber): kurssityöt,
+%% harjoitustyöt ja muut raportit. Optiolla opinnaytetyo opinnäytetyö
+%% (lisäosat tiedostossa tamk-opinnaytetyo.clo).
 %% Ulkoasu vastaa TAMKin Word-pohjaa 2024_raporttipohja_300925.docx ja
 %% Kirjallisen raportoinnin opasta (osat A–G).
 %%
-%% Tätä tiedostoa ei tarvitse muokata opinnäytettä kirjoitettaessa.
+%% Tätä tiedostoa ei tarvitse muokata raporttia kirjoitettaessa.
 %% Käyttöohje: README.md.
 \NeedsTeXFormat{LaTeX2e}[2024/06/01]
-\ProvidesClass{tamk-opinnaytetyo}[2026/12/02 v1.1 TAMKin opinnaytetyopohja]
+\ProvidesClass{tamk-raportti-2024}[2026/12/03 v2.0 TAMKin raporttipohja]
 
 % ---------------------------------------------------------------------------
 % Optiot
 %   desimaalipiste   \num, \qty ja S-sarakkeet desimaalipisteellä (oletus: pilkku)
 %   tumma            vaalea teksti tummalla pohjalla (vain luonnoksiin)
 %   valmis           lopullinen versio: jäljellä oleva \tayta{...} on virhe
-%   raportti         kurssityö tai muu raportti: kansilehdellä \tyyppi ja
-%                    \opintojakso opinnäytetyön sijaan
+%   opinnaytetyo     opinnäytetyö: kansilehdellä OPINNÄYTETYÖ, lisäksi
+%                    tiivistelmä ja abstract (tamk-opinnaytetyo.clo)
 % ---------------------------------------------------------------------------
-\newif\iftamk@raportti
-\DeclareOption{raportti}{\tamk@raporttitrue}
+\newif\iftamk@opinnaytetyo
+\DeclareOption{opinnaytetyo}{\tamk@opinnaytetyotrue}
 \newif\iftamk@desimaalipiste
 \DeclareOption{desimaalipiste}{\tamk@desimaalipistetrue}
 \newif\iftamk@tumma
 \DeclareOption{tumma}{\tamk@tummatrue}
 \newif\iftamk@valmis
 \DeclareOption{valmis}{\tamk@valmistrue}
-\DeclareOption*{\ClassWarningNoLine{tamk-opinnaytetyo}%
+\DeclareOption*{\ClassWarningNoLine{tamk-raportti-2024}%
   {Tuntematon optio '\CurrentOption' ohitetaan}}
 \ProcessOptions\relax
 
@@ -55,9 +57,9 @@
    \setsansfont{Arial}[BoldFont=Arial Bold,ItalicFont=Arial Italic,
      BoldItalicFont=Arial Bold Italic]}
   {\IfFontExistsTF{Liberation Sans}
-    {\ClassWarningNoLine{tamk-opinnaytetyo}{Arial puuttuu, kaytetaan Liberation Sans -fonttia}%
+    {\ClassWarningNoLine{tamk-raportti-2024}{Arial puuttuu, kaytetaan Liberation Sans -fonttia}%
      \setmainfont{Liberation Sans}\setsansfont{Liberation Sans}}
-    {\ClassWarningNoLine{tamk-opinnaytetyo}{Arial puuttuu, kaytetaan TeX Gyre Heros -fonttia}%
+    {\ClassWarningNoLine{tamk-raportti-2024}{Arial puuttuu, kaytetaan TeX Gyre Heros -fonttia}%
      \setmainfont{TeX Gyre Heros}\setsansfont{TeX Gyre Heros}}}
 \IfFontExistsTF{Consolas}
   {\setmonofont{Consolas}[Scale=MatchLowercase]}
@@ -128,15 +130,15 @@
 \DeclareRobustCommand\tayta[1]{%
   \global\advance\tamk@taytamaara\@ne
   \iftamk@valmis
-    \ClassError{tamk-opinnaytetyo}{Täyttämätön kohta: #1}%
+    \ClassError{tamk-raportti-2024}{Täyttämätön kohta: #1}%
       {Korvaa \protect\tayta{...} omalla tekstilläsi.}%
   \else
-    \ClassWarning{tamk-opinnaytetyo}{Täyttämätön kohta: #1}%
+    \ClassWarning{tamk-raportti-2024}{Täyttämätön kohta: #1}%
   \fi
   {\color{tamktayta}[#1]}}
 \AtEndDocument{%
   \ifnum\tamk@taytamaara>\z@
-    \ClassWarningNoLine{tamk-opinnaytetyo}%
+    \ClassWarningNoLine{tamk-raportti-2024}%
       {PDF:ssä on \the\tamk@taytamaara\space täyttämätöntä \protect\tayta-kohtaa}%
   \fi}
 
@@ -154,24 +156,17 @@
 % ---------------------------------------------------------------------------
 % Metatiedot
 % ---------------------------------------------------------------------------
-\def\tamk@otsikko{\tayta{Opinnäytetyön nimi}}
+\def\tamk@otsikko{\tayta{Raportin nimi}}
 \let\tamk@alaotsikko\@empty
-\def\tamk@title{\tayta{Title of Thesis}}
-\let\tamk@subtitle\@empty
 \let\tamk@tekijat\@empty
 \def\tamk@tutkintoohjelma{\tayta{Tutkinto-ohjelman nimi}}
 \let\tamk@suuntautuminen\@empty
-\def\tamk@degreeprogramme{\tayta{Name of the Degree Programme}}
-\let\tamk@programmeoption\@empty
 \let\tamk@asiasanat\@empty
-\let\tamk@keywords\@empty
 \edef\tamk@kk{\the\month}
 \edef\tamk@vuosi{\the\year}
 
 \newcommand\otsikko[1]{\gdef\tamk@otsikko{#1}}
 \newcommand\alaotsikko[1]{\gdef\tamk@alaotsikko{#1}}
-\newcommand\englanninotsikko[1]{\gdef\tamk@title{#1}}
-\newcommand\englanninalaotsikko[1]{\gdef\tamk@subtitle{#1}}
 \let\tamk@tekijatpdf\@empty
 \newcommand\tekija[2]{%
   \g@addto@macro\tamk@tekijat{\do{#1}{#2}}%
@@ -182,13 +177,9 @@
   \fi}
 \newcommand\tutkintoohjelma[1]{\gdef\tamk@tutkintoohjelma{#1}}
 \newcommand\suuntautuminen[1]{\gdef\tamk@suuntautuminen{#1}}
-\newcommand\degreeprogramme[1]{\gdef\tamk@degreeprogramme{#1}}
-\newcommand\programmeoption[1]{\gdef\tamk@programmeoption{#1}}
-\newcommand\asiasanat[1]{\gdef\tamk@asiasanat{#1}}
-\newcommand\keywords[1]{\gdef\tamk@keywords{#1}}
 \newcommand\pvm[2]{\gdef\tamk@kk{#1}\gdef\tamk@vuosi{#2}}
 
-% Raportti-option tiedot: \tyyppi{Harjoitustyö}, \opintojakso{Nimi}{KOODI}
+% Kansilehden tiedot: \tyyppi{Harjoitustyö}, \opintojakso{Nimi}{KOODI}
 \def\tamk@tyyppi{Raportti}
 \def\tamk@opintojakso{\tayta{Opintojakson nimi}}
 \newcommand\tyyppi[1]{\gdef\tamk@tyyppi{#1}}
@@ -199,29 +190,10 @@
 \newcommand\tamk@kuukausi{\ifcase\tamk@kk\or
   Tammikuu\or Helmikuu\or Maaliskuu\or Huhtikuu\or Toukokuu\or Kesäkuu\or
   Heinäkuu\or Elokuu\or Syyskuu\or Lokakuu\or Marraskuu\or Joulukuu\fi}
-\newcommand\tamk@month{\ifcase\tamk@kk\or
-  January\or February\or March\or April\or May\or June\or
-  July\or August\or September\or October\or November\or December\fi}
 
-% Tekijät eri muodoissa
+% Tekijät allekkain (kansilehti)
 \newcommand\tamk@tekijatallekkain{%
   \begingroup\def\do##1##2{##1 ##2\par}\tamk@tekijat\endgroup}
-\newcommand\tamk@tekijatisolla{%
-  \begingroup
-  \let\tamk@erotin\@empty
-  \def\do##1##2{\tamk@erotin\MakeUppercase{##2, ##1}\def\tamk@erotin{ \& }}%
-  \tamk@tekijat:%
-  \endgroup}
-
-% ---------------------------------------------------------------------------
-% Sivumäärät tiivistelmään (päivittyvät seuraavalla käännöksellä)
-% ---------------------------------------------------------------------------
-\newcommand\tamk@sivujayht{\getpagerefnumber{LastPage}}
-\newcommand\tamk@liitesivuja{%
-  \ifcsname tamk@lmin@1\endcsname
-    \the\numexpr\getpagerefnumber{LastPage}-\csname tamk@lmin@1\endcsname+1\relax
-  \else 0\fi}
-\newcommand\tamk@onliitteita{\ifcsname tamk@lmin@1\endcsname}
 
 % Liitteiden sivut kirjataan aux-tiedostoon: \tamk@liitesivu{liite}{sivu}
 \newcommand\tamk@liitesivu[2]{%
@@ -381,11 +353,11 @@
 \newcommand\tamk@kansialaosa{%
   \vtop{\hsize=15cm\parindent\z@\parskip\z@\raggedright\setstretch{1}%
     \color{tamkteksti}\normalsize
-    \iftamk@raportti
+    \iftamk@opinnaytetyo
+      OPINNÄYTETYÖ\par
+    \else
       \MakeUppercase{\tamk@tyyppi}\par
       \tamk@opintojakso\par
-    \else
-      OPINNÄYTETYÖ\par
     \fi
     \tamk@kuukausi\ \tamk@vuosi\par
     \vskip\tamk@yksirivi
@@ -393,78 +365,64 @@
     \ifx\tamk@suuntautuminen\@empty\else\tamk@suuntautuminen\par\fi}}
 
 % ---------------------------------------------------------------------------
-% TIIVISTELMÄ ja ABSTRACT
+% OPINNÄYTETYÖ (optio opinnaytetyo): tiivistelmä, abstract, asiasanat ja
+% englanninkieliset tiedot ladataan tiedostosta tamk-opinnaytetyo.clo.
+% Ilman optiota niiden käyttö on virhe.
 % ---------------------------------------------------------------------------
-% Teksti alalaitaan kiinteään kohtaan (Asiasanat / Key words) viivan alle
-\newcommand\tamk@alalaita[1]{%
-  \AddToShipoutPictureFG*{\AtPageUpperLeft{%
-    \put(\LenToUnit{4cm},\LenToUnit{-753.5pt}){\rule{\tamk@viivanpituus}{0.6pt}}%
-    \put(\LenToUnit{4cm},\LenToUnit{-773.6pt}){%
-      \vtop{\hsize=14.92cm\parindent\z@\parskip\z@\setstretch{1}\normalfont
-        \justifying\noindent#1\par}}}}}
-
-% Tietorivien ja leipätekstin välinen viiva
-\newcommand\tamk@tiivistelmaviiva{%
-  \par\vskip\dimexpr14.4pt-\prevdepth\relax
-  \hrule\@width\tamk@viivanpituus\@height0.6pt\relax
-  \prevdepth\z@
-  \vskip-4pt\relax}
-
-\newcommand\tamk@tiivistelmanalku[1]{% #1 = otsikkoteksti ja tietorivit
-  \clearpage
-  \thispagestyle{empty}%
-  \begingroup
-  \setstretch{1}\parskip\z@\justifying
-  #1%
-  \tamk@tiivistelmaviiva
-  \parskip\tamk@yksirivi}
-
-\newenvironment{tiivistelma}{%
-  \tamk@tiivistelmanalku{%
-    \tamk@sivuotsikko{Tiivistelmä}{12pt}%
-    Tampereen ammattikorkeakoulu\par
-    \tamk@tutkintoohjelma\par
-    \ifx\tamk@suuntautuminen\@empty\else\tamk@suuntautuminen\par\fi
-    \vskip\tamk@yksirivi
-    \tamk@tekijatisolla\par
-    \tamk@otsikko\par
-    \ifx\tamk@alaotsikko\@empty\else\tamk@alaotsikko\par\fi
-    \vskip\tamk@yksirivi
-    Opinnäytetyö \tamk@sivujayht\ sivua\tamk@onliitteita, joista liitteitä
-    \tamk@liitesivuja\ sivua\fi\par
-    \tamk@kuukausi\ \tamk@vuosi\par}}
-  {\par
-   \tamk@alalaita{Asiasanat: \tamk@asiasanat}%
-   \endgroup
-   \clearpage}
-
-\RenewDocumentEnvironment{abstract}{}{%
-  \tamk@tiivistelmanalku{%
-    \tamk@sivuotsikko{Abstract}{12pt}%
-    Tampereen ammattikorkeakoulu\par
-    Tampere University of Applied Sciences\par
-    \tamk@degreeprogramme\par
-    \ifx\tamk@programmeoption\@empty\else\tamk@programmeoption\par\fi
-    \vskip\tamk@yksirivi
-    \tamk@tekijatisolla\par
-    \tamk@title\par
-    \ifx\tamk@subtitle\@empty\else\tamk@subtitle\par\fi
-    \vskip\tamk@yksirivi
-    Bachelor's thesis \tamk@sivujayht\ pages\tamk@onliitteita, appendices
-    \tamk@liitesivuja\ pages\fi\par
-    \tamk@month\ \tamk@vuosi\par}%
-  \begin{otherlanguage}{english}}
-  {\par\end{otherlanguage}%
-   \tamk@alalaita{Key words: \tamk@keywords}%
-   \endgroup
-   \clearpage}
+\newcommand\tamk@vainopinnaytetyo[1]{%
+  \ClassError{tamk-raportti-2024}{#1 vaatii option opinnaytetyo}%
+    {Käytä \protect\documentclass[opinnaytetyo]{tamk-raportti-2024} tai poista #1.}}
+\iftamk@opinnaytetyo
+  \input{tamk-opinnaytetyo.clo}
+\else
+  \newcommand\asiasanat[1]{\tamk@vainopinnaytetyo{\string\asiasanat}}
+  \newcommand\keywords[1]{\tamk@vainopinnaytetyo{\string\keywords}}
+  \newcommand\englanninotsikko[1]{\tamk@vainopinnaytetyo{\string\englanninotsikko}}
+  \newcommand\englanninalaotsikko[1]{\tamk@vainopinnaytetyo{\string\englanninalaotsikko}}
+  \newcommand\degreeprogramme[1]{\tamk@vainopinnaytetyo{\string\degreeprogramme}}
+  \newcommand\programmeoption[1]{\tamk@vainopinnaytetyo{\string\programmeoption}}
+  \NewDocumentEnvironment{tiivistelma}{}{\tamk@vainopinnaytetyo{tiivistelma}}{}
+  \RenewDocumentEnvironment{abstract}{}{\tamk@vainopinnaytetyo{abstract}}{}
+\fi
 
 % ---------------------------------------------------------------------------
-% TEKOÄLYN KÄYTTÖ OPINNÄYTTEESSÄ
+% TEKOÄLYN KÄYTTÖ
 %   \begin{tekoaly}{kyllä}  tai  \begin{tekoaly}{ei}
 %     \sovellukset{...} \kayttotarkoitus{...} \osiot{...}
 %   \end{tekoaly}
+% Opinnäytetyössä tekstit ovat Word-pohjan mukaiset ("opinnäytteessä"),
+% muissa raporteissa yleiset ("työssä").
 % ---------------------------------------------------------------------------
+\iftamk@opinnaytetyo
+  \def\tamk@ai@otsikko{Tekoälyn käyttö opinnäytteessä}
+  \def\tamk@ai@johdanto{Opinnäytteessäni on käytetty tekoälysovelluksia:}
+  \def\tamk@ai@ohjesovellukset{Listaa tähän kaikki tekoälysovellukset ja niiden
+    versiot, joita olet käyttänyt opinnäytetyöprosessin aikana.}
+  \def\tamk@ai@ohjetarkoitus{Kuvaa tähän yksityiskohtaisesti, mihin tarkoitukseen ja
+    miten tekoälyä on sovellettu opinnäytteeseen opinnäytetyöprosessin aikana.}
+  \def\tamk@ai@ohjeosiot{Luettele tähän kaikki opinnäytteen vaiheet ja osiot, joissa
+    tekoälyä on opinnäytetyöprosessin aikana käytetty.}
+  \def\tamk@ai@ilmoitus{Ilmoitukseni mukaan olen käyttänyt opinnäytteessäni
+    opinnäytetyöprosessin aikana seuraavia tekoälysovelluksia:}
+  \def\tamk@ai@vastuu{Olen tietoinen siitä, että olen täysin vastuussa koko
+    opinnäytteeni sisällöstä, mukaan lukien osat, joissa on hyödynnetty
+    tekoälyä, ja hyväksyn vastuun mahdollisista eettisten ohjeiden rikkomuksista.}
+\else
+  \def\tamk@ai@otsikko{Tekoälyn käyttö}
+  \def\tamk@ai@johdanto{Työssäni on käytetty tekoälysovelluksia:}
+  \def\tamk@ai@ohjesovellukset{Listaa tähän kaikki tekoälysovellukset ja niiden
+    versiot, joita olet käyttänyt työn aikana.}
+  \def\tamk@ai@ohjetarkoitus{Kuvaa tähän yksityiskohtaisesti, mihin tarkoitukseen ja
+    miten tekoälyä on sovellettu työssä.}
+  \def\tamk@ai@ohjeosiot{Luettele tähän kaikki työn vaiheet ja osiot, joissa
+    tekoälyä on käytetty.}
+  \def\tamk@ai@ilmoitus{Ilmoitukseni mukaan olen käyttänyt työssäni seuraavia
+    tekoälysovelluksia:}
+  \def\tamk@ai@vastuu{Olen tietoinen siitä, että olen täysin vastuussa koko
+    työni sisällöstä, mukaan lukien osat, joissa on hyödynnetty tekoälyä, ja
+    hyväksyn vastuun mahdollisista eettisten ohjeiden rikkomuksista.}
+\fi
+
 \newcommand\tamk@ruutu[1]{% #1 = x jos rastitettu
   \begingroup\setlength\unitlength{1pt}\linethickness{0.5pt}%
   \raisebox{-0.5pt}{\begin{picture}(8,8)
@@ -476,12 +434,9 @@
 \NewDocumentEnvironment{tekoaly}{m}{%
   \clearpage
   \def\tamk@ai@kaytetty{#1}%
-  \def\tamk@ai@sovellukset{\tayta{Listaa tähän kaikki tekoälysovellukset ja niiden
-    versiot, joita olet käyttänyt opinnäytetyöprosessin aikana.}}%
-  \def\tamk@ai@tarkoitus{\tayta{Kuvaa tähän yksityiskohtaisesti, mihin tarkoitukseen ja
-    miten tekoälyä on sovellettu opinnäytteeseen opinnäytetyöprosessin aikana.}}%
-  \def\tamk@ai@osiot{\tayta{Luettele tähän kaikki opinnäytteen vaiheet ja osiot, joissa
-    tekoälyä on opinnäytetyöprosessin aikana käytetty.}}%
+  \edef\tamk@ai@sovellukset{\noexpand\tayta{\unexpanded\expandafter{\tamk@ai@ohjesovellukset}}}%
+  \edef\tamk@ai@tarkoitus{\noexpand\tayta{\unexpanded\expandafter{\tamk@ai@ohjetarkoitus}}}%
+  \edef\tamk@ai@osiot{\noexpand\tayta{\unexpanded\expandafter{\tamk@ai@ohjeosiot}}}%
   \def\sovellukset##1{\def\tamk@ai@sovellukset{##1}}%
   \def\kayttotarkoitus##1{\def\tamk@ai@tarkoitus{##1}}%
   \def\osiot##1{\def\tamk@ai@osiot{##1}}%
@@ -491,8 +446,8 @@
 \newcommand\tamk@tekoalysivu{%
   \begingroup
   \raggedright
-  \tamk@sivuotsikko{Tekoälyn käyttö opinnäytteessä}{2.6pt}%
-  Opinnäytteessäni on käytetty tekoälysovelluksia:\par
+  \tamk@sivuotsikko{\tamk@ai@otsikko}{2.6pt}%
+  \tamk@ai@johdanto\par
   \def\tamk@kylla{kyllä}\def\tamk@kyllaa{kylla}\def\tamk@ei{ei}%
   \edef\tamk@vastaus{\tamk@ai@kaytetty}%
   {\parskip\z@\leftskip1.31cm
@@ -502,8 +457,7 @@
                                   \ifx\tamk@vastaus\tamk@kyllaa x\fi}}Kyllä\par}%
   \ifx\tamk@vastaus\tamk@ei\else
     \vskip11.6pt
-    Ilmoitukseni mukaan olen käyttänyt opinnäytteessäni opinnäytetyöprosessin
-    aikana seuraavia tekoälysovelluksia:\par
+    \tamk@ai@ilmoitus\par
     \vskip\tamk@rivi
     Tekoälysovellusten nimet ja versiot: \tamk@ai@sovellukset\par
     \vskip\tamk@rivi
@@ -514,9 +468,7 @@
   \vfill
   \hrule\@width\tamk@viivanpituus\@height0.6pt\relax
   \prevdepth\z@\parskip\z@\vskip4.9pt
-  Olen tietoinen siitä, että olen täysin vastuussa koko opinnäytteeni sisällöstä,
-  mukaan lukien osat, joissa on hyödynnetty tekoälyä, ja hyväksyn vastuun
-  mahdollisista eettisten ohjeiden rikkomuksista.\par
+  \tamk@ai@vastuu\par
   \vskip 2\tamk@rivi
   \endgroup}
 
@@ -732,8 +684,8 @@
   \hypersetup{
     pdftitle={\tamk@otsikko},
     pdfauthor={\tamk@tekijatpdf},
-    pdfsubject={\iftamk@raportti\tamk@tyyppi, \tamk@opintojakso\else
-      Opinnäytetyö\fi, Tampereen ammattikorkeakoulu},
+    pdfsubject={\iftamk@opinnaytetyo Opinnäytetyö\else
+      \tamk@tyyppi, \tamk@opintojakso\fi, Tampereen ammattikorkeakoulu},
     pdfkeywords={\tamk@asiasanat}}}
 
 \endinput

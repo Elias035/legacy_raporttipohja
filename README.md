@@ -1,6 +1,8 @@
-# TAMKin opinnäytetyöpohja (LaTeX)
+# TAMKin raporttipohja (LaTeX)
 
-LaTeX-pohja, joka vastaa TAMKin Word-raporttipohjaa (`2024_raporttipohja_300925.docx`) ja Kirjallisen raportoinnin oppaita A–G. Pohjassa ovat valmiina kansilehti, tiivistelmä, abstract, tekoälysivu, sisällysluettelo, erityissanasto, lähdeluettelo, liitteet ja TAMKin viittaustyyli.
+LaTeX-pohja kurssitöille, harjoitustöille ja muille raporteille. Se vastaa TAMKin Word-raporttipohjaa (`2024_raporttipohja_300925.docx`) ja Kirjallisen raportoinnin oppaita A–G. Pohjassa ovat valmiina kansilehti, sisällysluettelo, lähdeluettelo, liitteet, TAMKin viittaustyyli sekä tarvittaessa tekoälysivu ja erityissanasto.
+
+Samalla pohjalla kirjoitetaan myös opinnäytetyö. Siihen tulevat lisäksi tiivistelmä ja abstract (ks. *Opinnäytetyö*).
 
 ## Vaatimukset
 
@@ -11,9 +13,11 @@ LaTeX-pohja, joka vastaa TAMKin Word-raporttipohjaa (`2024_raporttipohja_300925.
 ## Aloitus
 
 1. Hae pohja: GitHubissa *Use this template* tai *Code → Download ZIP*, tai `git clone`.
-2. Avaa kansio VS Codessa (*File → Open Folder*) ja tallenna `opinnaytetyo.tex`, jolloin työ kääntyy.
+2. Avaa kansio VS Codessa (*File → Open Folder*) ja tallenna `raportti.tex`, jolloin työ kääntyy.
 3. Täytä tietolohko päätiedoston alussa, ja korvaa muut punaiset `[…]`-kohdat omalla tekstilläsi (ks. *Täytettävät kohdat*).
 4. Kirjoita lukuja kansioon `luvut/` ja lisää ne päätiedostoon (ks. *Kansiot*).
+
+Jos kirjoitat useita raportteja, luo kullekin oma projektikansio skriptillä (ks. *Uusi projekti*). Opinnäytetyö luodaan samalla skriptillä.
 
 ## Kääntäminen
 
@@ -21,13 +25,13 @@ LaTeX-pohja, joka vastaa TAMKin Word-raporttipohjaa (`2024_raporttipohja_300925.
 latexmk
 ```
 
-Komento ajaa LuaLaTeXin ja biberin niin monta kertaa kuin tarvitaan. Valmis PDF on tiedosto `build/opinnaytetyo.pdf`. Kaikki väliaikaiset tiedostot menevät kansioon `build/`, joten projektin juurikansio pysyy siistinä. Komento `latexmk -c` siivoaa väliaikaiset tiedostot.
+Komento ajaa LuaLaTeXin ja biberin niin monta kertaa kuin tarvitaan. Valmis PDF on tiedosto `build/raportti.pdf` (opinnäytetyössä `build/opinnaytetyo.pdf`). Kaikki väliaikaiset tiedostot menevät kansioon `build/`, joten projektin juurikansio pysyy siistinä. Komento `latexmk -c` siivoaa väliaikaiset tiedostot.
 
 **VS Code:** avaa koko kansio (*File → Open Folder*). Kansiossa `.vscode/` ovat valmiina:
 
 - VS Code ehdottaa LaTeX Workshop -laajennuksen asentamista, jos sitä ei ole.
-- Kansiota avattaessa `opinnaytetyo.tex` aukeaa automaattisesti. Ensimmäisellä kerralla VS Code kysyy, sallitaanko kansion automaattiset tehtävät: valitse *Allow*.
-- Tallennus kääntää työn. PDF-esikatselu (Ctrl+Alt+V) aukeaa oikealle puolelle tiedostosta `build/opinnaytetyo.pdf`.
+- Kansiota avattaessa päätiedosto aukeaa automaattisesti. Ensimmäisellä kerralla VS Code kysyy, sallitaanko kansion automaattiset tehtävät: valitse *Allow*.
+- Tallennus kääntää työn. PDF-esikatselu (Ctrl+Alt+V) aukeaa oikealle puolelle kansiosta `build/`.
 - SyncTeX toimii: Ctrl+klikkaus PDF:ssä vie lähdekoodiin.
 - Pitkät rivit rivitetään näytöllä, eikä haku etsi kansiosta `build/`.
 - Ctrl+Shift+B kääntää, ja tehtävä *Siivoa build/* tyhjentää käännöskansion.
@@ -37,9 +41,9 @@ Kääntäminen pelkällä `lualatex`-komennolla ei toimi, koska tyylitiedostot o
 ## Kansiot
 
 ```
-opinnaytetyo.tex   päätiedosto: tietolohko ja lukujen järjestys
+raportti.tex       päätiedosto: tietolohko ja lukujen järjestys
 lahteet.bib        lähteet
-alku/              tiivistelmä, abstract, tekoälysivu, erityissanasto
+alku/              tekoälysivu ja erityissanasto (opinnäytetyössä myös tiivistelmä ja abstract)
 luvut/             yksi tiedosto lukua kohti: 01-johdanto.tex, 02-luvun-nimi.tex …
 liitteet/          yksi tiedosto liitettä kohti: liite-01.tex, liite-02.tex …
 kuvat/             kuvat, alikansio luvuittain: kuvat/02-luvun-nimi/…
@@ -47,6 +51,8 @@ koodit/            ohjelmakooditiedostot, alikansio luvuittain
 tyyli/             luokka, viittaustyyli ja kansikuva (älä muokkaa)
 build/             käännöksen tulokset ja PDF (syntyy automaattisesti)
 ```
+
+Pohjan kansiossa `opinnaytetyo/` ovat opinnäytetyön lisätiedostot. Skripti kopioi ne opinnäytetyöprojektiin (ks. *Opinnäytetyö*), eikä niitä muokata pohjassa.
 
 Käytännöt:
 
@@ -58,27 +64,27 @@ Käytännöt:
 
 ## Täytettävät kohdat
 
-Kaikki kohdat, jotka on vaihdettava omaan tekstiin, on merkitty komennolla `\tayta{…}`, esimerkiksi `\otsikko{\tayta{Opinnäytetyön nimi}}`. Korvaa koko `\tayta{…}`, ei pelkkää sen sisältöä: `\otsikko{Oma työn nimi}`.
+Kaikki kohdat, jotka on vaihdettava omaan tekstiin, on merkitty komennolla `\tayta{…}`, esimerkiksi `\otsikko{\tayta{Raportin nimi}}`. Korvaa koko `\tayta{…}`, ei pelkkää sen sisältöä: `\otsikko{Oma työn nimi}`.
 
 - PDF:ssä täyttämätön kohta näkyy punaisena hakasulkeissa.
 - Jokaisesta jäljellä olevasta kohdasta tulee käännösvaroitus "Täyttämätön kohta: …". Varoitukset näkyvät VS Coden Problems-paneelissa. Käännöksen lopussa tulee yhteenveto kohtien määrästä.
-- Kun työ on valmis, käännä optiolla `\documentclass[valmis]{tamk-opinnaytetyo}`. Silloin jokainen jäljellä oleva `\tayta` on virhe, eikä PDF:ää synny.
+- Kun työ on valmis, käännä optiolla `\documentclass[valmis]{tamk-raportti-2024}`. Silloin jokainen jäljellä oleva `\tayta` on virhe, eikä PDF:ää synny.
 - Omaan muistiinpanoon voi käyttää samaa komentoa: `\tayta{tarkista luku}`.
 
 ## Tietolohko
 
-Täytä päätiedoston alussa oleva lohko. Kansilehti, tiivistelmä, abstract ja PDF:n tiedot muodostuvat siitä automaattisesti.
+Täytä päätiedoston alussa oleva lohko. Kansilehti ja PDF:n tiedot muodostuvat siitä automaattisesti.
 
 | Komento | Merkitys |
 |---|---|
-| `\otsikko{…}`, `\alaotsikko{…}` | työn nimi ja alaotsikko; poista alaotsikon rivi, jos alaotsikkoa ei ole |
+| `\otsikko{…}`, `\alaotsikko{…}` | työn nimi ja alaotsikko; alaotsikko on valinnainen |
+| `\tyyppi{Harjoitustyö}` | kansilehden asiakirjatyyppi, tulostuu isoin kirjaimin; oletus Raportti |
+| `\opintojakso{Fysiikka 1}{5N00XX00}` | kansilehdellä "Fysiikka 1 (5N00XX00)"; koodin voi jättää tyhjäksi: `{}` |
 | `\tekija{Etunimi}{Sukunimi}` | yksi rivi jokaista tekijää kohti |
 | `\tutkintoohjelma{…}`, `\suuntautuminen{…}` | tutkinto-ohjelma ja suuntautuminen; poista suuntautumisen rivi, jos sitä ei ole |
 | `\pvm{3}{2026}` | valinnainen: lukitsee kuukauden ja vuoden; ilman sitä käytetään käännöspäivän kuukautta ja vuotta |
-| `\asiasanat{…}` | tiivistelmän asiasanat |
-| `\englanninotsikko`, `\englanninalaotsikko`, `\degreeprogramme`, `\programmeoption`, `\keywords` | samat tiedot englanniksi abstractia varten |
 
-Sivumäärä ja liitteiden sivumäärä lasketaan automaattisesti. Ne ovat oikein toisesta käännöksestä alkaen, ja latexmk hoitaa tämän itse.
+Opinnäytetyön tietolohkossa ei ole tyyppiä eikä opintojaksoa, mutta siinä on tiivistelmän ja abstractin tiedot (ks. *Opinnäytetyö*).
 
 ## Tekstin kirjoittaminen
 
@@ -112,8 +118,8 @@ Kirjoita tavallista LaTeXia. Pohja muotoilee tekstin TAMKin ohjeiden mukaiseksi.
   ```
 - **Ohjelmakoodi:** `koodi`-ympäristö (KOODI 1.), jonka sisällä on `lstlisting` tai `\lstinputlisting`. Lyhyt koodi tekstin seassa kirjoitetaan komennolla `\lstinline{…}`.
 - **Yhtälöt:** `equation` tuottaa numeroidun yhtälön ja `equation*` numeroimattoman. Luvut ja yksiköt kirjoitetaan `siunitx`-paketin komennoilla `\qty{22.5}{\volt}` ja `\num{1234.5}`. Lähteeseen kirjoitetaan aina desimaalipiste, ja pohja tulostaa pilkun. Pystyt d, e ja i: `\dd`, `\ee`, `\ii`.
-- **Erityissanasto:** tiedostossa `alku/lyhenteet.tex` on ympäristö `\begin{lyhenteet}{Erityissanasto}` tai `{Lyhenteet ja termit}`, jonka sisällä kukin termi kirjoitetaan muodossa `\item[lyhenne] selitys`. Jos sanastoa ei tarvita, poista tiedosto ja sen `\include`-rivi.
-- **Tekoälysivu:** tiedostossa `alku/tekoaly.tex` valitaan `\begin{tekoaly}{kyllä}` tai `{ei}`. Kun vastaus on kyllä, täytä kentät `\sovellukset`, `\kayttotarkoitus` ja `\osiot`.
+- **Erityissanasto:** tiedostossa `alku/lyhenteet.tex` on ympäristö `\begin{lyhenteet}{Erityissanasto}` tai `{Lyhenteet ja termit}`, jonka sisällä kukin termi kirjoitetaan muodossa `\item[lyhenne] selitys`. Raportissa sanasto otetaan käyttöön poistamalla päätiedoston rivin `\include{alku/lyhenteet}` kommenttimerkki. Opinnäytetyössä rivi on valmiina; jos sanastoa ei tarvita, poista tiedosto ja sen `\include`-rivi.
+- **Tekoälysivu:** tiedostossa `alku/tekoaly.tex` valitaan `\begin{tekoaly}{kyllä}` tai `{ei}`. Kun vastaus on kyllä, täytä kentät `\sovellukset`, `\kayttotarkoitus` ja `\osiot`. Raportissa sivu otetaan käyttöön poistamalla rivin `\include{alku/tekoaly}` kommenttimerkki, ja sen otsikko on "Tekoälyn käyttö". Opinnäytetyössä sivu on valmiina, ja sen tekstit ovat TAMKin opinnäytetyöpohjan mukaiset.
 - **Liitteet:** `\appendix`-rivin jälkeen jokainen `\chapter{…}` muuttuu muotoon "Liite N. Otsikko". LIITTEET-otsikko, sisällysluettelon rivit sekä monisivuisen liitteen merkinnät "1 (3)" ja "(jatkuu)" tulevat automaattisesti.
 
 ## Lähdeviitteet
@@ -155,33 +161,53 @@ Muut tyypit: `@article` (lehtiartikkeli, kentät `journaltitle`, `volume`, `numb
 
 ## Luokan valinnat
 
-- `\documentclass[desimaalipiste]{tamk-opinnaytetyo}` tulostaa desimaalipisteen pilkun sijaan, esimerkiksi tekniikan aloilla.
-- `\documentclass[tumma]{tamk-opinnaytetyo}` on tumma luonnostila: vaalea teksti tummanharmaalla pohjalla, eikä kansilehdellä ole logoja. Tila on tarkoitettu vain näytöllä lukemiseen kirjoittamisen aikana, joten poista optio ennen lopullista käännöstä. Valkoisella pohjalla olevat kuvat jäävät valkoisiksi. Optiot yhdistetään pilkulla: `[tumma,desimaalipiste]`.
+Luokka on `tamk-raportti-2024`. Optiot yhdistetään pilkulla, esimerkiksi `\documentclass[tumma,desimaalipiste]{tamk-raportti-2024}`.
+
+- `opinnaytetyo`: opinnäytetyö (ks. *Opinnäytetyö*). Opinnäytetyöprojektissa optio on valmiina.
+- `desimaalipiste` tulostaa desimaalipisteen pilkun sijaan, esimerkiksi tekniikan aloilla.
+- `tumma` on tumma luonnostila: vaalea teksti tummanharmaalla pohjalla, eikä kansilehdellä ole logoja. Tila on tarkoitettu vain näytöllä lukemiseen kirjoittamisen aikana, joten poista optio ennen lopullista käännöstä. Valkoisella pohjalla olevat kuvat jäävät valkoisiksi.
+- `valmis`: jäljellä olevat `\tayta`-kohdat ovat virheitä (ks. *Täytettävät kohdat*).
 - **Saavutettava (tagattu) PDF:** poista päätiedoston ensimmäiseltä riviltä `\DocumentMetadata{…}` kommenttimerkki. Rivin on oltava ennen `\documentclass`-riviä. Toiminto on LaTeXin uusi ja kokeellinen ominaisuus. Muista silloin myös kuvien `alt`-tekstit.
 
-## Kurssityöt ja muut raportit
-
-Samalla pohjalla voi kirjoittaa kurssitöitä, harjoitustöitä ja muita raportteja. Niissä ei ole tiivistelmää eikä abstractia, ja kansilehdellä lukee OPINNÄYTETYÖ-sanan sijaan asiakirjan tyyppi ja opintojakso. Päätiedosto on `raportti.tex`, jossa on valmiina luokan optio `raportti` ja komennot:
-
-| Komento | Merkitys |
-|---|---|
-| `\tyyppi{Harjoitustyö}` | kansilehden asiakirjatyyppi, tulostuu isoin kirjaimin; oletus Raportti |
-| `\opintojakso{Fysiikka 1}{5N00XX00}` | kansilehdellä "Fysiikka 1 (5N00XX00)"; koodin voi jättää tyhjäksi: `{}` |
-
-Kaikki muu (tekijät, tutkinto-ohjelma, luvut, kuvat, lähteet, liitteet, optiot `valmis`, `tumma` ja `desimaalipiste`) toimii kuten opinnäytetyössä.
-
-### Uusi projekti
+## Uusi projekti
 
 Jokainen raportti on oma kansionsa, jossa on oma kopio tyylitiedostoista. Projekti kääntyy siis itsenäisesti eikä riipu tästä pohjasta.
 
 1. **Kerran:** aja alla oleva komento. Ensimmäisellä kerralla se luo tiedoston `omat-tiedot.tex` ja pysähtyy. Täytä siihen nimesi, tutkinto-ohjelmasi ja suuntautumisesi. Tiedosto ei mene versionhallintaan, ja sen sisältö kopioidaan jokaiseen uuteen projektiin.
-2. **Joka kerta:** VS Codessa tässä kansiossa *Ctrl+Shift+P → Tasks: Run Task → Uusi kurssityö*, tai päätteessä:
+2. **Joka kerta:** VS Codessa tässä kansiossa *Ctrl+Shift+P → Tasks: Run Task → Uusi projekti*, tai päätteessä:
 
    ```
    powershell -ExecutionPolicy Bypass -File uusi-projekti.ps1 -Kohde D:\kurssit\fysiikka-lab1 -Opintojakso "Fysiikka 1" -Koodi 5N00XX00
    ```
 
-   Valinnaiset parametrit: `-Otsikko`, `-Tyyppi`, `-Opintojakso`, `-Koodi`. Uusi kansio aukeaa VS Codeen, ja `raportti.tex` kääntyy tallennettaessa tiedostoon `build/raportti.pdf`.
+   Valinnaiset parametrit: `-Otsikko`, `-Tyyppi`, `-Opintojakso`, `-Koodi`. Uusi kansio aukeaa VS Codeen, ja `raportti.tex` kääntyy tallennettaessa tiedostoon `build/raportti.pdf`. Tekoälysivu, erityissanasto ja liitepohja ovat projektissa valmiina, ja ne otetaan käyttöön päätiedoston kommenttimerkit poistamalla.
+
+## Opinnäytetyö
+
+Opinnäytetyöprojekti luodaan samalla skriptillä valitsimella `-Opinnaytetyo` (VS Coden tehtävässä tyypiksi *opinnäytetyö*):
+
+```
+powershell -ExecutionPolicy Bypass -File uusi-projekti.ps1 -Kohde D:\opinnaytetyo -Opinnaytetyo
+```
+
+Projekti on muuten samanlainen kuin raportti, mutta:
+
+- Päätiedosto on `opinnaytetyo.tex`, ja siinä on luokan optio `opinnaytetyo`. PDF on tiedosto `build/opinnaytetyo.pdf`.
+- Kansilehdellä lukee tyypin ja opintojakson sijaan OPINNÄYTETYÖ.
+- Kansiossa `alku/` ovat lisäksi tiivistelmä (`tiivistelma.tex`) ja abstract (`abstract.tex`). Niihin kirjoitetaan vain teksti, ja otsikkotiedot tulevat tietolohkosta. Tekoälysivu ja erityissanasto ovat päätiedostossa valmiina.
+- Tiivistelmän sivumäärä ja liitteiden sivumäärä lasketaan automaattisesti. Ne ovat oikein toisesta käännöksestä alkaen, ja latexmk hoitaa tämän itse.
+- Valitsimia `-Tyyppi`, `-Opintojakso` ja `-Koodi` ei käytetä. `-Otsikko` ja `-GitHub` toimivat.
+
+Opinnäytetyön tietolohkon lisäkomennot:
+
+| Komento | Merkitys |
+|---|---|
+| `\asiasanat{…}` | tiivistelmän asiasanat |
+| `\englanninotsikko`, `\englanninalaotsikko`, `\degreeprogramme`, `\programmeoption`, `\keywords` | samat tiedot englanniksi abstractia varten |
+
+Nämä komennot ja ympäristöt `tiivistelma` ja `abstract` toimivat vain optiolla `opinnaytetyo`. Ilman sitä niistä tulee selkeä virheilmoitus. Pohjan kansiossa `opinnaytetyo/` ovat opinnäytetyön päätiedosto, tiivistelmä ja abstract, ja luokan opinnäytetyöosat ovat tiedostossa `tyyli/tamk-opinnaytetyo.clo`.
+
+## Ryhmätyö ja tyylin päivitys
 
 ### Ryhmätyö
 
@@ -191,14 +217,14 @@ Lisää uutta projektia luodessa valitsin `-GitHub` (VS Coden tehtävässä *kyl
 powershell -ExecutionPolicy Bypass -File uusi-projekti.ps1 -Kohde D:\kurssit\ryhmatyo -GitHub -Jasenet kayttaja1,kayttaja2
 ```
 
-- Jokainen raportti on oma repo, joten kukin ryhmä näkee vain oman raporttinsa.
-- Lisää muiden tekijöiden `\tekija`-rivit itse tiedostoon `raportti.tex`.
+- Jokainen projekti on oma repo, joten kukin ryhmä näkee vain oman raporttinsa.
+- Lisää muiden tekijöiden `\tekija`-rivit itse päätiedostoon.
 - Edellyttää GitHub CLI:tä. Asenna ja kirjaudu kerran: `winget install GitHub.cli` ja `gh auth login`.
 - Myöhemmin jäsenen voi lisätä GitHubissa: *Settings → Collaborators → Add people*.
 
 ### Tyylin päivittäminen projekteihin
 
-Uudet ominaisuudet (esimerkiksi uusi kuvatyyppi) lisätään tämän pohjan tiedostoon `tyyli/tamk-opinnaytetyo.cls`. Nosta samalla `\ProvidesClass`-rivin versionumeroa. Päivitys viedään projekteihin komennolla:
+Uudet ominaisuudet (esimerkiksi uusi kuvatyyppi) lisätään tämän pohjan tiedostoon `tyyli/tamk-raportti-2024.cls` (opinnäytetyön osat tiedostoon `tyyli/tamk-opinnaytetyo.clo`). Nosta samalla `\ProvidesClass`-rivin versionumeroa. Päivitys viedään projekteihin komennolla:
 
 ```
 powershell -ExecutionPolicy Bypass -File paivita-tyyli.ps1 D:\kurssit\*

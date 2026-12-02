@@ -1,15 +1,18 @@
-% TAMKin kurssityö tai muu raportti – pääteksti
-% Sama pohja kuin opinnäytetyössä, mutta ilman tiivistelmää ja abstractia.
-% Kansilehdellä on asiakirjan tyyppi ja opintojakso. Ohjeet: README.md
+% TAMKin raportti – pääteksti (kurssityö, harjoitustyö tai muu raportti)
+% Täytä alla oleva tietolohko kerran. Varsinainen teksti kirjoitetaan
+% kansioiden luvut/ ja liitteet/ tiedostoihin. Ohjeet: README.md
 %
 % Täytettävät kohdat on merkitty \tayta{...}. Korvaa koko \tayta{...} omalla
 % tekstilläsi. Jäljellä olevat kohdat näkyvät käännösvaroituksina.
 %
 % Saavutettava (tagattu) PDF: poista kommenttimerkki seuraavalta riviltä.
 % \DocumentMetadata{lang=fi, pdfversion=2.0, pdfstandard=ua-2, tagging=on}
-\documentclass[raportti]{tamk-opinnaytetyo}
-% Muut optiot kuten opinnäytetyössä: desimaalipiste, tumma, valmis
-% (optiot yhdistetään pilkulla: [raportti,valmis])
+\documentclass{tamk-raportti-2024}
+% Desimaalipiste pilkun sijaan: \documentclass[desimaalipiste]{tamk-raportti-2024}
+% Tumma luonnostila näytölle:    \documentclass[tumma]{tamk-raportti-2024}
+% Lopullinen versio:             \documentclass[valmis]{tamk-raportti-2024}
+%   (kääntäminen pysähtyy virheeseen, jos \tayta-kohtia on jäljellä)
+% (optiot yhdistetään pilkulla: [tumma,desimaalipiste])
 
 % ---------------------------------------------------------------- tietolohko
 \otsikko{\tayta{Raportin nimi}}
@@ -26,11 +29,16 @@
 \addbibresource{lahteet.bib}
 % ---------------------------------------------------------------------------
 
+% Kääntäessä vain osaa luvuista: poista kommentti ja luettele tiedostot.
+% Sivu- ja kuvanumerot säilyvät edellisen täyden käännöksen mukaisina.
+% \includeonly{luvut/01-johdanto}
+
 \begin{document}
 
 \kansilehti
-% \include{alku/tekoaly}   % jos opintojakso vaatii tekoälyilmoituksen
+% \include{alku/tekoaly}     % jos opintojakso vaatii tekoälyilmoituksen
 \sisallysluettelo
+% \include{alku/lyhenteet}   % jos tarvitset erityissanaston
 
 \include{luvut/01-johdanto}
 

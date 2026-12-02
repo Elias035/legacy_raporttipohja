@@ -2,10 +2,10 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Avaa opinnaytetyo.tex",
+      "label": "Avaa raportti.tex",
       "type": "shell",
       "command": "code",
-      "args": ["-r", "opinnaytetyo.tex"],
+      "args": ["-r", "raportti.tex"],
       "presentation": { "reveal": "never", "close": true },
       "problemMatcher": [],
       "runOptions": { "runOn": "folderOpen" }
@@ -25,12 +25,12 @@
       "problemMatcher": []
     },
     {
-      "label": "Uusi kurssityö",
+      "label": "Uusi projekti",
       "type": "process",
       "command": "powershell",
       "args": [
         "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
-        "& '${workspaceFolder}\\uusi-projekti.ps1' -Kohde '${input:kohde}' ${input:github} -Jasenet '${input:jasenet}'"
+        "& '${workspaceFolder}\\uusi-projekti.ps1' -Kohde '${input:kohde}' ${input:tyyppi} ${input:github} -Jasenet '${input:jasenet}'"
       ],
       "problemMatcher": []
     },
@@ -49,7 +49,17 @@
     {
       "id": "kohde",
       "type": "promptString",
-      "description": "Uuden projektin kansio, esim. D:\\kurssit\\fysiikka-lab1"
+      "description": "Uuden projektin kansio, esim. D:\\kurssit\\fysiikka-lab1 tai D:\\opinnaytetyo"
+    },
+    {
+      "id": "tyyppi",
+      "type": "pickString",
+      "description": "Projektin tyyppi",
+      "options": [
+        { "label": "raportti", "value": "" },
+        { "label": "opinnäytetyö", "value": "-Opinnaytetyo" }
+      ],
+      "default": ""
     },
     {
       "id": "github",

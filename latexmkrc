@@ -1,5 +1,5 @@
-# latexmk-asetukset TAMKin opinnäytetyöpohjalle.
-# Käännös: latexmk opinnaytetyo.tex   (LaTeX Workshop käyttää tätä automaattisesti)
+# latexmk-asetukset TAMKin raporttipohjalle.
+# Käännös: latexmk   (LaTeX Workshop käyttää tätä automaattisesti)
 
 use File::Path qw(make_path);
 
@@ -7,7 +7,7 @@ $pdf_mode = 4;                 # LuaLaTeX
 $lualatex = 'lualatex -interaction=nonstopmode -file-line-error -synctex=1 %O %S';
 $bibtex_use = 2;               # aja biber tarvittaessa
 $biber = 'biber %O %S';
-@default_files = ('opinnaytetyo.tex');
+@default_files = ('raportti.tex');   # opinnäytetyössä opinnaytetyo.tex (uusi-projekti.ps1 vaihtaa)
 
 # Kaikki käännöksen tuottamat tiedostot (myös PDF) kansioon build/
 $out_dir = 'build';

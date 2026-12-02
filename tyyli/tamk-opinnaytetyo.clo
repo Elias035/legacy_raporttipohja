@@ -1,0 +1,112 @@
+%% tamk-opinnaytetyo.clo
+%% Opinnäytetyön lisäosat luokalle tamk-raportti-2024 (optio opinnaytetyo):
+%% englanninkieliset tiedot, asiasanat, sivumäärät, TIIVISTELMÄ ja ABSTRACT.
+%% Luokka lataa tämän tiedoston itse; älä lataa sitä erikseen.
+
+% ---------------------------------------------------------------------------
+% Metatiedot
+% ---------------------------------------------------------------------------
+\def\tamk@otsikko{\tayta{Opinnäytetyön nimi}}
+\def\tamk@title{\tayta{Title of Thesis}}
+\let\tamk@subtitle\@empty
+\def\tamk@degreeprogramme{\tayta{Name of the Degree Programme}}
+\let\tamk@programmeoption\@empty
+\let\tamk@keywords\@empty
+
+\newcommand\englanninotsikko[1]{\gdef\tamk@title{#1}}
+\newcommand\englanninalaotsikko[1]{\gdef\tamk@subtitle{#1}}
+\newcommand\degreeprogramme[1]{\gdef\tamk@degreeprogramme{#1}}
+\newcommand\programmeoption[1]{\gdef\tamk@programmeoption{#1}}
+\newcommand\asiasanat[1]{\gdef\tamk@asiasanat{#1}}
+\newcommand\keywords[1]{\gdef\tamk@keywords{#1}}
+
+\newcommand\tamk@month{\ifcase\tamk@kk\or
+  January\or February\or March\or April\or May\or June\or
+  July\or August\or September\or October\or November\or December\fi}
+
+% Tekijät muodossa SUKUNIMI, ETUNIMI & SUKUNIMI, ETUNIMI:
+\newcommand\tamk@tekijatisolla{%
+  \begingroup
+  \let\tamk@erotin\@empty
+  \def\do##1##2{\tamk@erotin\MakeUppercase{##2, ##1}\def\tamk@erotin{ \& }}%
+  \tamk@tekijat:%
+  \endgroup}
+
+% ---------------------------------------------------------------------------
+% Sivumäärät tiivistelmään (päivittyvät seuraavalla käännöksellä)
+% ---------------------------------------------------------------------------
+\newcommand\tamk@sivujayht{\getpagerefnumber{LastPage}}
+\newcommand\tamk@liitesivuja{%
+  \ifcsname tamk@lmin@1\endcsname
+    \the\numexpr\getpagerefnumber{LastPage}-\csname tamk@lmin@1\endcsname+1\relax
+  \else 0\fi}
+\newcommand\tamk@onliitteita{\ifcsname tamk@lmin@1\endcsname}
+
+% ---------------------------------------------------------------------------
+% TIIVISTELMÄ ja ABSTRACT
+% ---------------------------------------------------------------------------
+% Teksti alalaitaan kiinteään kohtaan (Asiasanat / Key words) viivan alle
+\newcommand\tamk@alalaita[1]{%
+  \AddToShipoutPictureFG*{\AtPageUpperLeft{%
+    \put(\LenToUnit{4cm},\LenToUnit{-753.5pt}){\rule{\tamk@viivanpituus}{0.6pt}}%
+    \put(\LenToUnit{4cm},\LenToUnit{-773.6pt}){%
+      \vtop{\hsize=14.92cm\parindent\z@\parskip\z@\setstretch{1}\normalfont
+        \justifying\noindent#1\par}}}}}
+
+% Tietorivien ja leipätekstin välinen viiva
+\newcommand\tamk@tiivistelmaviiva{%
+  \par\vskip\dimexpr14.4pt-\prevdepth\relax
+  \hrule\@width\tamk@viivanpituus\@height0.6pt\relax
+  \prevdepth\z@
+  \vskip-4pt\relax}
+
+\newcommand\tamk@tiivistelmanalku[1]{% #1 = otsikkoteksti ja tietorivit
+  \clearpage
+  \thispagestyle{empty}%
+  \begingroup
+  \setstretch{1}\parskip\z@\justifying
+  #1%
+  \tamk@tiivistelmaviiva
+  \parskip\tamk@yksirivi}
+
+\newenvironment{tiivistelma}{%
+  \tamk@tiivistelmanalku{%
+    \tamk@sivuotsikko{Tiivistelmä}{12pt}%
+    Tampereen ammattikorkeakoulu\par
+    \tamk@tutkintoohjelma\par
+    \ifx\tamk@suuntautuminen\@empty\else\tamk@suuntautuminen\par\fi
+    \vskip\tamk@yksirivi
+    \tamk@tekijatisolla\par
+    \tamk@otsikko\par
+    \ifx\tamk@alaotsikko\@empty\else\tamk@alaotsikko\par\fi
+    \vskip\tamk@yksirivi
+    Opinnäytetyö \tamk@sivujayht\ sivua\tamk@onliitteita, joista liitteitä
+    \tamk@liitesivuja\ sivua\fi\par
+    \tamk@kuukausi\ \tamk@vuosi\par}}
+  {\par
+   \tamk@alalaita{Asiasanat: \tamk@asiasanat}%
+   \endgroup
+   \clearpage}
+
+\RenewDocumentEnvironment{abstract}{}{%
+  \tamk@tiivistelmanalku{%
+    \tamk@sivuotsikko{Abstract}{12pt}%
+    Tampereen ammattikorkeakoulu\par
+    Tampere University of Applied Sciences\par
+    \tamk@degreeprogramme\par
+    \ifx\tamk@programmeoption\@empty\else\tamk@programmeoption\par\fi
+    \vskip\tamk@yksirivi
+    \tamk@tekijatisolla\par
+    \tamk@title\par
+    \ifx\tamk@subtitle\@empty\else\tamk@subtitle\par\fi
+    \vskip\tamk@yksirivi
+    Bachelor's thesis \tamk@sivujayht\ pages\tamk@onliitteita, appendices
+    \tamk@liitesivuja\ pages\fi\par
+    \tamk@month\ \tamk@vuosi\par}%
+  \begin{otherlanguage}{english}}
+  {\par\end{otherlanguage}%
+   \tamk@alalaita{Key words: \tamk@keywords}%
+   \endgroup
+   \clearpage}
+
+\endinput

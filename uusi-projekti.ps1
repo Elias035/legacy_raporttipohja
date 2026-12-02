@@ -1,11 +1,14 @@
 ﻿<#
 .SYNOPSIS
-  Luo uuden kurssityö- tai raporttiprojektin tämän pohjan pohjalta.
+  Luo uuden raporttiprojektin (kurssityö, harjoitustyö tai muu raportti) tai
+  valitsimella -Opinnaytetyo opinnäytetyöprojektin tämän pohjan pohjalta.
 
 .DESCRIPTION
   Projekti saa oman kopion tyylitiedostoista (tyyli/), latexmkrc:stä ja
   VS Coden asetuksista, joten se kääntyy itsenäisesti eikä viittaa tähän
   pohjaan. Omat tiedot tulevat tiedostosta omat-tiedot.tex.
+  Opinnäytetyöhön tulevat lisäksi kansion opinnaytetyo/ tiedostot:
+  päätiedosto opinnaytetyo.tex sekä tiivistelmä ja abstract.
   Tyylin päivitys myöhemmin: paivita-tyyli.ps1.
 
 .EXAMPLE
@@ -14,9 +17,14 @@
 .EXAMPLE
   .\uusi-projekti.ps1 -Kohde D:\kurssit\ryhmatyo -GitHub -Jasenet kayttaja1,kayttaja2
   Luo lisäksi yksityisen GitHub-repon ja kutsuu jäsenet siihen.
+
+.EXAMPLE
+  .\uusi-projekti.ps1 -Kohde D:\opinnaytetyo -Opinnaytetyo -GitHub
+  Opinnäytetyö omana yksityisenä GitHub-reponaan.
 #>
 param(
   [Parameter(Mandatory = $true)][string]$Kohde,
+  [switch]$Opinnaytetyo,
   [string]$Otsikko,
   [string]$Tyyppi,
   [string]$Opintojakso,
@@ -28,6 +36,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $pohja = $PSScriptRoot
 $utf8 = New-Object System.Text.UTF8Encoding $false
+$paa = if ($Opinnaytetyo) { 'opinnaytetyo.tex' } else { 'raportti.tex' }
 
 function Lue-Teksti([string]$polku) {
   [System.IO.File]::ReadAllText($polku, $utf8)
@@ -45,6 +54,9 @@ function Lopeta([string]$viesti) {
 $jasenlista = @($Jasenet | ForEach-Object { $_ -split '[,\s]+' } | Where-Object { $_ })
 if ($jasenlista.Count -gt 0 -and -not $GitHub) {
   Lopeta "-Jasenet vaatii myös valitsimen -GitHub."
+}
+if ($Opinnaytetyo -and ($Tyyppi -or $Opintojakso -or $PSBoundParameters.ContainsKey('Koodi'))) {
+  Write-Host "Opinnäytetyössä ei ole tyyppiä eikä opintojaksoa: -Tyyppi, -Opintojakso ja -Koodi ohitetaan." -ForegroundColor Yellow
 }
 
 # ------------------------------------------------------------ tarkistukset
@@ -72,30 +84,35 @@ if ($GitHub) {
 
 # ------------------------------------------------------------ kopiointi
 New-Item -ItemType Directory -Force $Kohde | Out-Null
-foreach ($k in 'luvut', 'kuvat', 'koodit', '.vscode') {
+foreach ($k in 'alku', 'luvut', 'liitteet', 'kuvat', 'koodit', '.vscode') {
   New-Item -ItemType Directory -Force (Join-Path $Kohde $k) | Out-Null
 }
 Copy-Item -Recurse (Join-Path $pohja 'tyyli') (Join-Path $Kohde 'tyyli')
 foreach ($t in 'latexmkrc', '.gitignore', '.gitattributes', 'lahteet.bib',
-               'luvut\01-johdanto.tex', 'kuvat\.gitkeep', 'koodit\.gitkeep',
+               'alku\lyhenteet.tex', 'alku\tekoaly.tex',
+               'luvut\01-johdanto.tex', 'liitteet\liite-01.tex',
+               'kuvat\.gitkeep', 'koodit\.gitkeep',
                '.vscode\settings.json', '.vscode\extensions.json') {
   Copy-Item (Join-Path $pohja $t) (Join-Path $Kohde $t)
 }
 
-# latexmk kääntää raportti.tex:n
-$rc = Join-Path $Kohde 'latexmkrc'
-Kirjoita-Teksti $rc ((Lue-Teksti $rc).Replace("'opinnaytetyo.tex'", "'raportti.tex'"))
+if ($Opinnaytetyo) {
+  # Opinnäytetyön lisäosat: tiivistelmä ja abstract; latexmk kääntää opinnaytetyo.tex:n
+  Copy-Item (Join-Path $pohja 'opinnaytetyo\alku\*') (Join-Path $Kohde 'alku')
+  $rc = Join-Path $Kohde 'latexmkrc'
+  Kirjoita-Teksti $rc ((Lue-Teksti $rc).Replace("('raportti.tex')", "('opinnaytetyo.tex')"))
+}
 
 # Projektin VS Code -tehtävät (ilman pohjan omia tehtäviä)
-Kirjoita-Teksti (Join-Path $Kohde '.vscode\tasks.json') @'
+Kirjoita-Teksti (Join-Path $Kohde '.vscode\tasks.json') (@'
 {
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Avaa raportti.tex",
+      "label": "Avaa __PAA__",
       "type": "shell",
       "command": "code",
-      "args": ["-r", "raportti.tex"],
+      "args": ["-r", "__PAA__"],
       "presentation": { "reveal": "never", "close": true },
       "problemMatcher": [],
       "runOptions": { "runOn": "folderOpen" }
@@ -116,16 +133,17 @@ Kirjoita-Teksti (Join-Path $Kohde '.vscode\tasks.json') @'
     }
   ]
 }
-'@
+'@).Replace('__PAA__', $paa)
 
-# ------------------------------------------------------------ raportti.tex
-$tex = Lue-Teksti (Join-Path $pohja 'raportti.tex')
+# ------------------------------------------------------------ päätiedosto
+$lahde = if ($Opinnaytetyo) { Join-Path $pohja 'opinnaytetyo\opinnaytetyo.tex' } else { Join-Path $pohja 'raportti.tex' }
+$tex = Lue-Teksti $lahde
 $tex = $tex -replace "`r`n", "`n"
 
 $alku = $tex.IndexOf('% >>> omat tiedot')
 $loppuMerkki = '% <<< omat tiedot'
 $loppu = $tex.IndexOf($loppuMerkki)
-if ($alku -lt 0 -or $loppu -lt $alku) { Lopeta "raportti.tex: omat tiedot -merkinnät puuttuvat." }
+if ($alku -lt 0 -or $loppu -lt $alku) { Lopeta "${paa}: omat tiedot -merkinnät puuttuvat." }
 $loppu = $loppu + $loppuMerkki.Length + 1   # rivinvaihto mukaan
 $omatRivit = ((Lue-Teksti $omat) -replace "`r`n", "`n").Split("`n") |
   Where-Object { $_.Trim() -ne '' -and -not $_.TrimStart().StartsWith('%') }
@@ -133,19 +151,23 @@ $tex = $tex.Substring(0, $alku) + (($omatRivit -join "`n") + "`n") + $tex.Substr
 
 if ($Otsikko) {
   $tex = $tex.Replace('\otsikko{\tayta{Raportin nimi}}', "\otsikko{$Otsikko}")
+  $tex = $tex.Replace('\otsikko{\tayta{Opinnäytetyön nimi}}', "\otsikko{$Otsikko}")
 }
-if ($Tyyppi) {
-  $tex = $tex.Replace('\tyyppi{Raportti}', "\tyyppi{$Tyyppi}")
+if (-not $Opinnaytetyo) {
+  if ($Tyyppi) {
+    $tex = $tex.Replace('\tyyppi{Raportti}', "\tyyppi{$Tyyppi}")
+  }
+  if ($Opintojakso) {
+    $tex = $tex.Replace('\opintojakso{\tayta{Opintojakson nimi}}', "\opintojakso{$Opintojakso}")
+  }
+  if ($PSBoundParameters.ContainsKey('Koodi')) {
+    $tex = $tex.Replace('{\tayta{KOODI}}', "{$Koodi}")
+  }
 }
-if ($Opintojakso) {
-  $tex = $tex.Replace('\opintojakso{\tayta{Opintojakson nimi}}', "\opintojakso{$Opintojakso}")
-}
-if ($PSBoundParameters.ContainsKey('Koodi')) {
-  $tex = $tex.Replace('{\tayta{KOODI}}', "{$Koodi}")
-}
-Kirjoita-Teksti (Join-Path $Kohde 'raportti.tex') $tex
+Kirjoita-Teksti (Join-Path $Kohde $paa) $tex
 
-Write-Host "Projekti luotu: $Kohde" -ForegroundColor Green
+$laji = if ($Opinnaytetyo) { 'Opinnäytetyöprojekti' } else { 'Raporttiprojekti' }
+Write-Host "$laji luotu: $Kohde" -ForegroundColor Green
 
 # ------------------------------------------------------------ GitHub
 if ($GitHub) {
@@ -154,7 +176,8 @@ if ($GitHub) {
   try {
     git init -q -b main
     git add -A
-    $viesti = if ($Otsikko) { "Uusi raportti: $Otsikko" } else { "Uusi raportti" }
+    $viesti = if ($Opinnaytetyo) { 'Uusi opinnäytetyö' } else { 'Uusi raportti' }
+    if ($Otsikko) { $viesti = "${viesti}: $Otsikko" }
     git commit -q -m $viesti
     if ($LASTEXITCODE -ne 0) { Lopeta "git commit epäonnistui." }
 

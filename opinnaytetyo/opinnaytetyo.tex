@@ -7,20 +7,22 @@
 %
 % Saavutettava (tagattu) PDF: poista kommenttimerkki seuraavalta riviltä.
 % \DocumentMetadata{lang=fi, pdfversion=2.0, pdfstandard=ua-2, tagging=on}
-\documentclass{tamk-opinnaytetyo}
-% Desimaalipiste pilkun sijaan: \documentclass[desimaalipiste]{tamk-opinnaytetyo}
-% Tumma luonnostila näytölle:    \documentclass[tumma]{tamk-opinnaytetyo}
-% Lopullinen versio:             \documentclass[valmis]{tamk-opinnaytetyo}
-%   (kääntäminen pysähtyy virheeseen, jos \tayta-kohtia on jäljellä)
-% (optiot yhdistetään pilkulla: [tumma,desimaalipiste])
+\documentclass[opinnaytetyo]{tamk-raportti-2024}
+% Muut optiot lisätään pilkulla erotettuina, esim. [opinnaytetyo,valmis]:
+%   desimaalipiste  desimaalipiste pilkun sijaan
+%   tumma           tumma luonnostila näytölle
+%   valmis          lopullinen versio: kääntäminen pysähtyy virheeseen,
+%                   jos \tayta-kohtia on jäljellä
 
 % ---------------------------------------------------------------- tietolohko
 \otsikko{\tayta{Opinnäytetyön nimi}}
 \alaotsikko{\tayta{Tarvittaessa alaotsikko}}  % poista, jos ei alaotsikkoa
+% >>> omat tiedot
 \tekija{\tayta{Etunimi}}{\tayta{Sukunimi}}     % yksi rivi jokaista tekijää kohti
-\tekija{\tayta{Toinen}}{\tayta{Tekijä}}
 \tutkintoohjelma{\tayta{Tutkinto-ohjelman nimi}}
 \suuntautuminen{\tayta{Suuntautumispolun nimi}} % poista, jos ei suuntautumista
+% <<< omat tiedot
+% \tekija{Toinen}{Tekijä}                      % jos tekijöitä on useampi
 % \pvm{3}{2026}    % kuukausi ja vuosi ovat oletuksena käännöspäivän mukaiset;
                    % poista kommentti, jos haluat lukita ne: {kuukausi}{vuosi}
 \asiasanat{\tayta{kirjoita sanat pienillä alkukirjaimilla}}

@@ -4,7 +4,7 @@
 
 .DESCRIPTION
   Korvaa kunkin projektin tyyli/-kansion tämän pohjan versiolla. Muihin
-  tiedostoihin ei kosketa. Kansiot, joissa ei ole tyyli/tamk-opinnaytetyo.cls:ää,
+  tiedostoihin ei kosketa. Kansiot, joissa ei ole tyyli/tamk-raportti-2024.cls:ää,
   ohitetaan. Ryhmätyössä muutos commitoidaan ja pushataan kuten muutkin.
 
 .EXAMPLE
@@ -25,7 +25,7 @@ function Hae-Versio([string]$cls) {
   if ($rivi) { $rivi.Matches[0].Groups[1].Value } else { '?' }
 }
 
-$uusi = Hae-Versio (Join-Path $lahde 'tamk-opinnaytetyo.cls')
+$uusi = Hae-Versio (Join-Path $lahde 'tamk-raportti-2024.cls')
 $polut = $Projektit | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ }
 $kansiot = foreach ($p in $polut) {
   $osumat = @(Get-Item -Path $p -Force -ErrorAction SilentlyContinue | Where-Object { $_.PSIsContainer })
@@ -36,7 +36,7 @@ $kansiot = foreach ($p in $polut) {
 $maara = 0
 foreach ($k in $kansiot) {
   $kohde = Join-Path $k.FullName 'tyyli'
-  $cls = Join-Path $kohde 'tamk-opinnaytetyo.cls'
+  $cls = Join-Path $kohde 'tamk-raportti-2024.cls'
   if ($k.FullName.TrimEnd('\') -eq $pohja.TrimEnd('\')) { continue }
   if (-not (Test-Path $cls)) {
     Write-Host "Ohitettu (ei projekti): $($k.FullName)" -ForegroundColor DarkGray
