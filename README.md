@@ -33,9 +33,9 @@ Kääntäminen pelkällä `lualatex`-komennolla ei toimi, koska tyylitiedostot o
 opinnaytetyo.tex   päätiedosto: tietolohko ja lukujen järjestys
 lahteet.bib        lähteet
 alku/              tiivistelmä, abstract, tekoälysivu, erityissanasto
-luvut/             yksi tiedosto lukua kohti: 01-johdanto.tex, 02-teoria.tex …
-liitteet/          yksi tiedosto liitettä kohti: liite-01-….tex …
-kuvat/             kuvat, alikansio luvuittain: kuvat/02-teoria/…
+luvut/             yksi tiedosto lukua kohti: 01-johdanto.tex, 02-luvun-nimi.tex …
+liitteet/          yksi tiedosto liitettä kohti: liite-01.tex, liite-02.tex …
+kuvat/             kuvat, alikansio luvuittain: kuvat/02-luvun-nimi/…
 koodit/            ohjelmakooditiedostot, alikansio luvuittain
 tyyli/             luokka, viittaustyyli ja kansikuva (älä muokkaa)
 build/             käännöksen tulokset ja PDF (syntyy automaattisesti)
@@ -43,11 +43,20 @@ build/             käännöksen tulokset ja PDF (syntyy automaattisesti)
 
 Käytännöt:
 
-- **Uusi luku:** luo tiedosto, esimerkiksi `luvut/06-johtopaatokset.tex`, ja lisää päätiedostoon rivi `\include{luvut/06-johtopaatokset}`. Liitteet lisätään samalla tavalla `\appendix`-rivin jälkeen.
+- **Uusi luku:** luo tiedosto, esimerkiksi `luvut/02-luvun-nimi.tex`, ja lisää päätiedostoon rivi `\include{luvut/02-luvun-nimi}`. Liitteet lisätään samalla tavalla `\appendix`-rivin jälkeen.
 - **Numeroetuliite** (`01-`, `02-` …) pitää tiedostot lukujärjestyksessä. Luvun kuvien ja koodien alikansio nimetään samoin kuin luvun tiedosto.
-- **Polut:** kansioita `kuvat/` ja `koodit/` ei kirjoiteta polkuihin. Kirjoita siis `\includegraphics{02-teoria/kaavio}` ja `\lstinputlisting{04-tulokset/mittaus.py}`.
-- **Viittausnimien etuliitteet:** `luku:`, `kuva:`, `kuvio:`, `taulukko:`, `koodi:`, `yht:` ja `liite:`. Esimerkki: `\label{kuvio:portland}` ja tekstissä `kuvio~\ref{kuvio:portland}`.
-- **Vain yhden luvun kääntäminen:** poista päätiedostosta rivin `\includeonly{luvut/02-teoria}` kommenttimerkki. Käännös on nopeampi, ja sivu- ja kuvanumerot pysyvät edellisen täyden käännöksen mukaisina. Palauta kommenttimerkki ennen lopullista käännöstä.
+- **Polut:** kansioita `kuvat/` ja `koodit/` ei kirjoiteta polkuihin. Kirjoita siis `\includegraphics{02-luvun-nimi/kuvan-nimi}` ja `\lstinputlisting{02-luvun-nimi/koodi.py}`.
+- **Viittausnimien etuliitteet:** `luku:`, `kuva:`, `kuvio:`, `taulukko:`, `koodi:`, `yht:` ja `liite:`. Esimerkki: `\label{kuvio:kuvion-nimi}` ja tekstissä `kuvio~\ref{kuvio:kuvion-nimi}`.
+- **Vain yhden luvun kääntäminen:** poista päätiedostosta rivin `\includeonly{luvut/01-johdanto}` kommenttimerkki ja vaihda tilalle haluamasi luku. Käännös on nopeampi, ja sivu- ja kuvanumerot pysyvät edellisen täyden käännöksen mukaisina. Palauta kommenttimerkki ennen lopullista käännöstä.
+
+## Täytettävät kohdat
+
+Kaikki kohdat, jotka on vaihdettava omaan tekstiin, on merkitty komennolla `\tayta{…}`, esimerkiksi `\otsikko{\tayta{Opinnäytetyön nimi}}`. Korvaa koko `\tayta{…}`, ei pelkkää sen sisältöä: `\otsikko{Oma työn nimi}`.
+
+- PDF:ssä täyttämätön kohta näkyy punaisena hakasulkeissa.
+- Jokaisesta jäljellä olevasta kohdasta tulee käännösvaroitus "Täyttämätön kohta: …". Varoitukset näkyvät VS Coden Problems-paneelissa. Käännöksen lopussa tulee yhteenveto kohtien määrästä.
+- Kun työ on valmis, käännä optiolla `\documentclass[valmis]{tamk-opinnaytetyo}`. Silloin jokainen jäljellä oleva `\tayta` on virhe, eikä PDF:ää synny.
+- Omaan muistiinpanoon voi käyttää samaa komentoa: `\tayta{tarkista luku}`.
 
 ## Tietolohko
 
@@ -71,7 +80,7 @@ Kirjoita tavallista LaTeXia. Pohja muotoilee tekstin TAMKin ohjeiden mukaiseksi.
 - **Otsikot:** `\chapter`, `\section` ja `\subsection` tuottavat numeroidut otsikot. `\paragraph{…}` tuottaa kappaleotsikon, jota ei numeroida eikä näytetä sisällysluettelossa.
 - **Luettelot:** `itemize` ja `enumerate`.
 - **Pitkät lainaukset:** `quote`. Tutkimusaineiston lainaus kursivoidaan kirjoittamalla `\begin{quote}\itshape …`.
-- **Taulukot:** `table`-ympäristö. Otsikko on taulukon yläpuolella, ja rivien väli ja ruudukko tulevat pohjasta. Desimaaliluvut kirjoitetaan pisteellä, ja `S`-sarake tasaa ne. Esimerkki on tiedostossa `luvut/02-teoria.tex`.
+- **Taulukot:** `table`-ympäristö. Otsikko on taulukon yläpuolella, ja rivien väli ja ruudukko tulevat pohjasta. Desimaaliluvut kirjoitetaan pisteellä, ja `S`-sarake tasaa ne. Esimerkki on alkuperäisen pohjan tiedostossa `luvut/02-teoria.tex` (`git show 0ff760d:luvut/02-teoria.tex`).
 - **Kuvat:** valokuvat ja kuvankaappaukset kirjoitetaan `kuva`-ympäristöön (KUVA 1.). Kaaviot ja kuvaajat kirjoitetaan `kuvio`-ympäristöön (KUVIO 1.). Molemmat toimivat kuten `figure`, ja otsikko tulee kuvan alle. Kuvaajan nimi kirjoitetaan otsikkoon: `(Kuva: Etunimi Sukunimi 2024)`. Anna jokaiselle kuvalle vaihtoehtoinen teksti, esimerkiksi `\includegraphics[width=12cm, alt={Kuvaus}]{…}`.
 - **Ohjelmakoodi:** `koodi`-ympäristö (KOODI 1.), jonka sisällä on `lstlisting` tai `\lstinputlisting`. Lyhyt koodi tekstin seassa kirjoitetaan komennolla `\lstinline{…}`.
 - **Yhtälöt:** `equation` tuottaa numeroidun yhtälön ja `equation*` numeroimattoman. Luvut ja yksiköt kirjoitetaan `siunitx`-paketin komennoilla `\qty{22.5}{\volt}` ja `\num{1234.5}`. Lähteeseen kirjoitetaan aina desimaalipiste, ja pohja tulostaa pilkun. Pystyt d, e ja i: `\dd`, `\ee`, `\ii`.

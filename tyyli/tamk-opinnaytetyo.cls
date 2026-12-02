@@ -12,11 +12,14 @@
 % Optiot
 %   desimaalipiste   \num, \qty ja S-sarakkeet desimaalipisteellä (oletus: pilkku)
 %   tumma            vaalea teksti tummalla pohjalla (vain luonnoksiin)
+%   valmis           lopullinen versio: jäljellä oleva \tayta{...} on virhe
 % ---------------------------------------------------------------------------
 \newif\iftamk@desimaalipiste
 \DeclareOption{desimaalipiste}{\tamk@desimaalipistetrue}
 \newif\iftamk@tumma
 \DeclareOption{tumma}{\tamk@tummatrue}
+\newif\iftamk@valmis
+\DeclareOption{valmis}{\tamk@valmistrue}
 \DeclareOption*{\ClassWarningNoLine{tamk-opinnaytetyo}%
   {Tuntematon optio '\CurrentOption' ohitetaan}}
 \ProcessOptions\relax
@@ -107,6 +110,32 @@
   \colorlet{tamkkoodinumero}{black!50}
 \fi
 
+% ---------------------------------------------------------------------------
+% Täytettävät kohdat: \tayta{ohjeteksti}
+% Tulostuu punaisena hakasulkeissa ja antaa käännösvaroituksen rivinumeron
+% kanssa. Optiolla valmis jokainen jäljellä oleva kohta on virhe.
+% ---------------------------------------------------------------------------
+\iftamk@tumma
+  \definecolor{tamktayta}{HTML}{FF6B6B}
+\else
+  \definecolor{tamktayta}{HTML}{D00000}
+\fi
+\newcount\tamk@taytamaara
+\DeclareRobustCommand\tayta[1]{%
+  \global\advance\tamk@taytamaara\@ne
+  \iftamk@valmis
+    \ClassError{tamk-opinnaytetyo}{Täyttämätön kohta: #1}%
+      {Korvaa \protect\tayta{...} omalla tekstilläsi.}%
+  \else
+    \ClassWarning{tamk-opinnaytetyo}{Täyttämätön kohta: #1}%
+  \fi
+  {\color{tamktayta}[#1]}}
+\AtEndDocument{%
+  \ifnum\tamk@taytamaara>\z@
+    \ClassWarningNoLine{tamk-opinnaytetyo}%
+      {PDF:ssä on \the\tamk@taytamaara\space täyttämätöntä \protect\tayta-kohtaa}%
+  \fi}
+
 \RequirePackage{graphicx}
 \graphicspath{{kuvat/}}
 \RequirePackage{eso-pic}
@@ -121,14 +150,14 @@
 % ---------------------------------------------------------------------------
 % Metatiedot
 % ---------------------------------------------------------------------------
-\def\tamk@otsikko{Opinnäytetyön nimi}
+\def\tamk@otsikko{\tayta{Opinnäytetyön nimi}}
 \let\tamk@alaotsikko\@empty
-\def\tamk@title{Title of Thesis}
+\def\tamk@title{\tayta{Title of Thesis}}
 \let\tamk@subtitle\@empty
 \let\tamk@tekijat\@empty
-\def\tamk@tutkintoohjelma{Tutkinto-ohjelman nimi}
+\def\tamk@tutkintoohjelma{\tayta{Tutkinto-ohjelman nimi}}
 \let\tamk@suuntautuminen\@empty
-\def\tamk@degreeprogramme{Name of the Degree Programme}
+\def\tamk@degreeprogramme{\tayta{Name of the Degree Programme}}
 \let\tamk@programmeoption\@empty
 \let\tamk@asiasanat\@empty
 \let\tamk@keywords\@empty
@@ -430,12 +459,12 @@
 \NewDocumentEnvironment{tekoaly}{m}{%
   \clearpage
   \def\tamk@ai@kaytetty{#1}%
-  \def\tamk@ai@sovellukset{[Listaa tähän kaikki tekoälysovellukset ja niiden
-    versiot, joita olet käyttänyt opinnäytetyöprosessin aikana.]}%
-  \def\tamk@ai@tarkoitus{[Kuvaa tähän yksityiskohtaisesti, mihin tarkoitukseen ja
-    miten tekoälyä on sovellettu opinnäytteeseen opinnäytetyöprosessin aikana.]}%
-  \def\tamk@ai@osiot{[Luettele tähän kaikki opinnäytteen vaiheet ja osiot, joissa
-    tekoälyä on opinnäytetyöprosessin aikana käytetty.]}%
+  \def\tamk@ai@sovellukset{\tayta{Listaa tähän kaikki tekoälysovellukset ja niiden
+    versiot, joita olet käyttänyt opinnäytetyöprosessin aikana.}}%
+  \def\tamk@ai@tarkoitus{\tayta{Kuvaa tähän yksityiskohtaisesti, mihin tarkoitukseen ja
+    miten tekoälyä on sovellettu opinnäytteeseen opinnäytetyöprosessin aikana.}}%
+  \def\tamk@ai@osiot{\tayta{Luettele tähän kaikki opinnäytteen vaiheet ja osiot, joissa
+    tekoälyä on opinnäytetyöprosessin aikana käytetty.}}%
   \def\sovellukset##1{\def\tamk@ai@sovellukset{##1}}%
   \def\kayttotarkoitus##1{\def\tamk@ai@tarkoitus{##1}}%
   \def\osiot##1{\def\tamk@ai@osiot{##1}}%
@@ -681,6 +710,7 @@
 % PDF: linkit ja metatiedot
 % ---------------------------------------------------------------------------
 \RequirePackage[hidelinks,bookmarksnumbered,pdfdisplaydoctitle,unicode]{hyperref}
+\pdfstringdefDisableCommands{\def\tayta#1{[#1]}}
 \AtBeginDocument{%
   \hypersetup{
     pdftitle={\tamk@otsikko},

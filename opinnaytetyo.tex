@@ -2,36 +2,41 @@
 % Täytä alla oleva tietolohko kerran. Varsinainen teksti kirjoitetaan
 % kansioiden alku/, luvut/ ja liitteet/ tiedostoihin. Ohjeet: README.md
 %
+% Täytettävät kohdat on merkitty \tayta{...}. Korvaa koko \tayta{...} omalla
+% tekstilläsi. Jäljellä olevat kohdat näkyvät käännösvaroituksina.
+%
 % Saavutettava (tagattu) PDF: poista kommenttimerkki seuraavalta riviltä.
 % \DocumentMetadata{lang=fi, pdfversion=2.0, pdfstandard=ua-2, tagging=on}
 \documentclass{tamk-opinnaytetyo}
 % Desimaalipiste pilkun sijaan: \documentclass[desimaalipiste]{tamk-opinnaytetyo}
 % Tumma luonnostila näytölle:    \documentclass[tumma]{tamk-opinnaytetyo}
+% Lopullinen versio:             \documentclass[valmis]{tamk-opinnaytetyo}
+%   (kääntäminen pysähtyy virheeseen, jos \tayta-kohtia on jäljellä)
 % (optiot yhdistetään pilkulla: [tumma,desimaalipiste])
 
 % ---------------------------------------------------------------- tietolohko
-\otsikko{Opinnäytetyön nimi}
-\alaotsikko{Tarvittaessa alaotsikko}          % poista, jos ei alaotsikkoa
-\tekija{Etunimi}{Sukunimi}                     % yksi rivi jokaista tekijää kohti
-\tekija{Toinen}{Tekijä}
-\tutkintoohjelma{Tutkinto-ohjelman nimi}
-\suuntautuminen{Suuntautumispolun nimi}       % poista, jos ei suuntautumista
+\otsikko{\tayta{Opinnäytetyön nimi}}
+\alaotsikko{\tayta{Tarvittaessa alaotsikko}}  % poista, jos ei alaotsikkoa
+\tekija{\tayta{Etunimi}}{\tayta{Sukunimi}}     % yksi rivi jokaista tekijää kohti
+\tekija{\tayta{Toinen}}{\tayta{Tekijä}}
+\tutkintoohjelma{\tayta{Tutkinto-ohjelman nimi}}
+\suuntautuminen{\tayta{Suuntautumispolun nimi}} % poista, jos ei suuntautumista
 % \pvm{3}{2026}    % kuukausi ja vuosi ovat oletuksena käännöspäivän mukaiset;
                    % poista kommentti, jos haluat lukita ne: {kuukausi}{vuosi}
-\asiasanat{kirjoita sanat pienillä alkukirjaimilla}
+\asiasanat{\tayta{kirjoita sanat pienillä alkukirjaimilla}}
 
-\englanninotsikko{Title of Thesis}
-\englanninalaotsikko{Subtitle of Thesis}
-\degreeprogramme{Name of the Degree Programme}
-\programmeoption{Name of the Option}
-\keywords{write the words in lowercase}
+\englanninotsikko{\tayta{Title of Thesis}}
+\englanninalaotsikko{\tayta{Subtitle of Thesis}}
+\degreeprogramme{\tayta{Name of the Degree Programme}}
+\programmeoption{\tayta{Name of the Option}}
+\keywords{\tayta{write the words in lowercase}}
 
 \addbibresource{lahteet.bib}
 % ---------------------------------------------------------------------------
 
 % Kääntäessä vain osaa luvuista: poista kommentti ja luettele tiedostot.
 % Sivu- ja kuvanumerot säilyvät edellisen täyden käännöksen mukaisina.
-% \includeonly{luvut/02-teoria}
+% \includeonly{luvut/01-johdanto}
 
 \begin{document}
 
@@ -43,16 +48,10 @@
 \include{alku/lyhenteet}
 
 \include{luvut/01-johdanto}
-\include{luvut/02-teoria}
-\include{luvut/03-menetelmat}
-\include{luvut/04-tulokset}
-\include{luvut/05-pohdinta}
 
 \lahdeluettelo
 
 \appendix
-\include{liitteet/liite-01-haastattelurunko}
-\include{liitteet/liite-02-kyselylomake}
-\include{liitteet/liite-03-mittaustulokset}
+\include{liitteet/liite-01}
 
 \end{document}
