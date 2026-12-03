@@ -362,7 +362,7 @@
     \tamk@kuukausi\ \tamk@vuosi\par
     \vskip\tamk@yksirivi
     \tamk@tutkintoohjelma\par
-    \ifx\tamk@suuntautuminen\@empty\else\tamk@suuntautuminen\par\fi}}
+    \ifx\tamk@suuntautuminen\@empty\else Suuntautuminen: \tamk@suuntautuminen\par\fi}}
 
 % ---------------------------------------------------------------------------
 % OPINNÄYTETYÖ (optio opinnaytetyo): tiivistelmä, abstract, asiasanat ja

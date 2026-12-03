@@ -74,7 +74,7 @@
     \tamk@sivuotsikko{Tiivistelmä}{12pt}%
     Tampereen ammattikorkeakoulu\par
     \tamk@tutkintoohjelma\par
-    \ifx\tamk@suuntautuminen\@empty\else\tamk@suuntautuminen\par\fi
+    \ifx\tamk@suuntautuminen\@empty\else Suuntautuminen: \tamk@suuntautuminen\par\fi
     \vskip\tamk@yksirivi
     \tamk@tekijatisolla\par
     \tamk@otsikko\par
@@ -94,7 +94,7 @@
     Tampereen ammattikorkeakoulu\par
     Tampere University of Applied Sciences\par
     \tamk@degreeprogramme\par
-    \ifx\tamk@programmeoption\@empty\else\tamk@programmeoption\par\fi
+    \ifx\tamk@programmeoption\@empty\else Programme option: \tamk@programmeoption\par\fi
     \vskip\tamk@yksirivi
     \tamk@tekijatisolla\par
     \tamk@title\par
