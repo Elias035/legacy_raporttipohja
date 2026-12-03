@@ -8,9 +8,9 @@
   ohitetaan. Ryhmätyössä muutos commitoidaan ja pushataan kuten muutkin.
 
 .EXAMPLE
-  .\paivita-tyyli.ps1 D:\kurssit\*
+  .\paivita-tyyli.ps1 D:\raportit\*
 .EXAMPLE
-  .\paivita-tyyli.ps1 D:\kurssit\fysiikka-lab1, D:\kurssit\ryhmatyo
+  .\paivita-tyyli.ps1 D:\raportit\fysiikka-lab1, D:\raportit\ryhmatyo
 #>
 param(
   [Parameter(Mandatory = $true, ValueFromRemainingArguments = $true)][string[]]$Projektit
