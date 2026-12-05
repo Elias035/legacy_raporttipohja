@@ -12,14 +12,14 @@
   Tyylin päivitys myöhemmin: paivita-tyyli.ps1.
 
 .EXAMPLE
-  .\uusi-projekti.ps1 -Kohde D:\kurssit\fysiikka-lab1 -Opintojakso "Fysiikka 1" -Koodi 5N00XX00
+  .\uusi-projekti.ps1 -Kohde D:\raportit\sähkötekniikan_perusteet\portfolio -Opintojakso "Sähkötekniikan perusteet" -Koodi XXXXXXXX
 
 .EXAMPLE
-  .\uusi-projekti.ps1 -Kohde D:\kurssit\ryhmatyo -GitHub -Jasenet kayttaja1,kayttaja2
+  .\uusi-projekti.ps1 -Kohde D:\raportit\sähkötekniikan_perusteet\labra_1 -GitHub -Jasenet kayttaja1,kayttaja2
   Luo lisäksi yksityisen GitHub-repon ja kutsuu jäsenet siihen.
 
 .EXAMPLE
-  .\uusi-projekti.ps1 -Kohde D:\opinnaytetyo -Opinnaytetyo -GitHub
+  .\uusi-projekti.ps1 -Kohde D:\raportit\opinnaytetyo -Opinnaytetyo -GitHub
   Opinnäytetyö omana yksityisenä GitHub-reponaan.
 #>
 param(

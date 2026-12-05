@@ -49,7 +49,7 @@
     {
       "id": "kohde",
       "type": "promptString",
-      "description": "Uuden projektin kansio, esim. D:\\kurssit\\fysiikka-lab1 tai D:\\opinnaytetyo"
+      "description": "Uuden projektin kansio, esim. D:\\raportit\\sähkötekniikan_perusteet\\labra_1 tai D:\\raportit\\opinnaytetyo"
     },
     {
       "id": "tyyppi",
@@ -80,8 +80,8 @@
     {
       "id": "projektit",
       "type": "promptString",
-      "description": "Päivitettävät projektit, esim. D:\\kurssit\\* (useita pilkulla eroteltuna)",
-      "default": "D:\\kurssit\\*"
+      "description": "Päivitettävät projektit, esim. D:\\raportit\\* (useita pilkulla eroteltuna)",
+      "default": "D:\\raportit\\*"
     }
   ]
 }

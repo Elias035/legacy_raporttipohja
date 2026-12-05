@@ -177,7 +177,7 @@ Jokainen raportti on oma kansionsa, jossa on oma kopio tyylitiedostoista. Projek
 2. **Joka kerta:** VS Codessa tässä kansiossa *Ctrl+Shift+P → Tasks: Run Task → Uusi projekti*, tai päätteessä:
 
    ```
-   powershell -ExecutionPolicy Bypass -File uusi-projekti.ps1 -Kohde D:\kurssit\fysiikka-lab1 -Opintojakso "Fysiikka 1" -Koodi 5N00XX00
+   powershell -ExecutionPolicy Bypass -File uusi-projekti.ps1 -Kohde D:\raportit\sähkötekniikan_perusteet\portfolio -Opintojakso "Sähkötekniikan perusteet" -Koodi XXXXXXXX
    ```
 
    Valinnaiset parametrit: `-Otsikko`, `-Tyyppi`, `-Opintojakso`, `-Koodi`. Uusi kansio aukeaa VS Codeen, ja `raportti.tex` kääntyy tallennettaessa tiedostoon `build/raportti.pdf`. Tekoälysivu, erityissanasto ja liitepohja ovat projektissa valmiina, ja ne otetaan käyttöön päätiedoston kommenttimerkit poistamalla.
@@ -187,7 +187,7 @@ Jokainen raportti on oma kansionsa, jossa on oma kopio tyylitiedostoista. Projek
 Opinnäytetyöprojekti luodaan samalla skriptillä valitsimella `-Opinnaytetyo` (VS Coden tehtävässä tyypiksi *opinnäytetyö*):
 
 ```
-powershell -ExecutionPolicy Bypass -File uusi-projekti.ps1 -Kohde D:\opinnaytetyo -Opinnaytetyo
+powershell -ExecutionPolicy Bypass -File uusi-projekti.ps1 -Kohde D:\raportit\opinnaytetyo -Opinnaytetyo -GitHub
 ```
 
 Projekti on muuten samanlainen kuin raportti, mutta:
@@ -214,7 +214,7 @@ Nämä komennot ja ympäristöt `tiivistelma` ja `abstract` toimivat vain optiol
 Lisää uutta projektia luodessa valitsin `-GitHub` (VS Coden tehtävässä *kyllä*). Skripti tekee kansiosta git-repon, luo siitä **yksityisen** GitHub-repon ja kutsuu jäsenet:
 
 ```
-powershell -ExecutionPolicy Bypass -File uusi-projekti.ps1 -Kohde D:\kurssit\ryhmatyo -GitHub -Jasenet kayttaja1,kayttaja2
+powershell -ExecutionPolicy Bypass -File uusi-projekti.ps1 -Kohde D:\raportit\sähkötekniikan_perusteet\labra_1 -GitHub -Jasenet kayttaja1,kayttaja2
 ```
 
 - Jokainen projekti on oma repo, joten kukin ryhmä näkee vain oman raporttinsa.
@@ -227,7 +227,7 @@ powershell -ExecutionPolicy Bypass -File uusi-projekti.ps1 -Kohde D:\kurssit\ryh
 Uudet ominaisuudet (esimerkiksi uusi kuvatyyppi) lisätään tämän pohjan tiedostoon `tyyli/tamk-raportti-2024.cls` (opinnäytetyön osat tiedostoon `tyyli/tamk-opinnaytetyo.clo`). Nosta samalla `\ProvidesClass`-rivin versionumeroa. Päivitys viedään projekteihin komennolla:
 
 ```
-powershell -ExecutionPolicy Bypass -File paivita-tyyli.ps1 D:\kurssit\*
+powershell -ExecutionPolicy Bypass -File paivita-tyyli.ps1 D:\raportit\*
 ```
 
 tai tehtävällä *Päivitä tyyli projekteihin*. Skripti korvaa kunkin projektin `tyyli/`-kansion ja tulostaa version vanha → uusi. Se ei koske muihin tiedostoihin, ja kansiot, jotka eivät ole projekteja, ohitetaan. Projekti, jota ei päivitetä, kääntyy edelleen vanhalla tyylillä. Ryhmätyössä päivitys commitoidaan ja pushataan kuten muutkin muutokset.
