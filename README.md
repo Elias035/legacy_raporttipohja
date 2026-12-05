@@ -165,8 +165,8 @@ Luokka on `tamk-raportti-2024`. Optiot yhdistetään pilkulla, esimerkiksi `\doc
 
 - `opinnaytetyo`: opinnäytetyö (ks. *Opinnäytetyö*). Opinnäytetyöprojektissa optio on valmiina.
 - `desimaalipiste` tulostaa desimaalipisteen pilkun sijaan, esimerkiksi tekniikan aloilla.
-- `tumma` on tumma luonnostila: vaalea teksti tummanharmaalla pohjalla, eikä kansilehdellä ole logoja. Tila on tarkoitettu vain näytöllä lukemiseen kirjoittamisen aikana, joten poista optio ennen lopullista käännöstä. Valkoisella pohjalla olevat kuvat jäävät valkoisiksi.
-- `valmis`: jäljellä olevat `\tayta`-kohdat ovat virheitä (ks. *Täytettävät kohdat*).
+- `tumma`: vaalea teksti tummanharmaalla pohjalla, eikä kansilehdellä ole logoja. Raporttipohjassa optio on oletuksena päällä. Vaalean PDF:n saat poistamalla sen. Valkoisella pohjalla olevat kuvat jäävät valkoisiksi.
+- `valmis`: lopullinen versio. Ilman tätä optiota kansilehdellä on punainen luonnosilmoitus. Optio poistaa ilmoituksen, ja jäljellä olevat `\tayta`-kohdat ovat virheitä (ks. *Täytettävät kohdat*). Jos myös `tumma` on päällä, PDF pysyy tummana ja käännös varoittaa siitä.
 - **Saavutettava (tagattu) PDF:** poista päätiedoston ensimmäiseltä riviltä `\DocumentMetadata{…}` kommenttimerkki. Rivin on oltava ennen `\documentclass`-riviä. Toiminto on LaTeXin uusi ja kokeellinen ominaisuus. Muista silloin myös kuvien `alt`-tekstit.
 
 ## Uusi projekti

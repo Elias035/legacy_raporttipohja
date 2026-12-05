@@ -7,12 +7,15 @@
 %
 % Saavutettava (tagattu) PDF: poista kommenttimerkki seuraavalta riviltä.
 % \DocumentMetadata{lang=fi, pdfversion=2.0, pdfstandard=ua-2, tagging=on}
+%
+% PDF on oletuksena tumma (optio tumma). Vaalea PDF: poista tumma alta.
+% Kunnes lisäät option valmis, kansilehdellä on punainen luonnosilmoitus.
 \documentclass[tumma]{tamk-raportti-2024}
-% Desimaalipiste pilkun sijaan: \documentclass[desimaalipiste]{tamk-raportti-2024}
-% Tumma luonnostila näytölle:    \documentclass[tumma]{tamk-raportti-2024}
-% Lopullinen versio:             \documentclass[valmis]{tamk-raportti-2024}
-%   (kääntäminen pysähtyy virheeseen, jos \tayta-kohtia on jäljellä)
-% (optiot yhdistetään pilkulla: [tumma,desimaalipiste])
+% Optiot yhdistetään pilkulla, esim. [tumma,valmis]:
+%   tumma           tumma ulkoasu (vaalea teksti tummalla pohjalla)
+%   valmis          lopullinen versio: poistaa kansilehden ilmoituksen, ja
+%                   kääntäminen pysähtyy virheeseen, jos \tayta-kohtia on jäljellä
+%   desimaalipiste  desimaalipiste pilkun sijaan
 
 % ---------------------------------------------------------------- tietolohko
 \otsikko{\tayta{Raportin nimi}}

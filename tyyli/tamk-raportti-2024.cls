@@ -13,8 +13,9 @@
 % ---------------------------------------------------------------------------
 % Optiot
 %   desimaalipiste   \num, \qty ja S-sarakkeet desimaalipisteellä (oletus: pilkku)
-%   tumma            vaalea teksti tummalla pohjalla (vain luonnoksiin)
-%   valmis           lopullinen versio: jäljellä oleva \tayta{...} on virhe
+%   tumma            vaalea teksti tummalla pohjalla
+%   valmis           lopullinen versio: jäljellä oleva \tayta{...} on virhe;
+%                    ilman optiota kansilehdellä on punainen luonnosilmoitus
 %   opinnaytetyo     opinnäytetyö: kansilehdellä OPINNÄYTETYÖ, lisäksi
 %                    tiivistelmä ja abstract (tamk-opinnaytetyo.clo)
 % ---------------------------------------------------------------------------
@@ -29,6 +30,10 @@
 \DeclareOption*{\ClassWarningNoLine{tamk-raportti-2024}%
   {Tuntematon optio '\CurrentOption' ohitetaan}}
 \ProcessOptions\relax
+\iftamk@tumma\iftamk@valmis
+  \ClassWarningNoLine{tamk-raportti-2024}%
+    {Lopullinen versio on tumma. Vaalea versio: poista optio tumma}
+\fi\fi
 
 \LoadClass[12pt,a4paper,oneside]{report}
 
@@ -335,8 +340,33 @@
   \AddToShipoutPictureFG*{\AtPageUpperLeft{%
     \put(\LenToUnit{3cm},\LenToUnit{-477.8pt}){\tamk@kansiotsikot}%
     \put(\LenToUnit{3cm},\LenToUnit{-651.8pt}){\tamk@kansialaosa}}}%
+  \iftamk@valmis\else  % punainen ilmoitus, kunnes työ on merkitty valmiiksi
+    \AddToShipoutPictureFG*{\AtPageUpperLeft{%
+      \put(\LenToUnit{3cm},\LenToUnit{-300pt}){\tamk@luonnosilmoitus}}}%
+  \fi
   \null
   \clearpage}
+
+% Kansilehden punainen ilmoitus ilman optiota valmis
+\newcommand\tamk@luonnosilmoitus{%
+  \begingroup
+    \iftamk@tumma\colorlet{tamk@ilmpohja}{tamkpohja}\else
+      \colorlet{tamk@ilmpohja}{white}\fi  % peittää kansikuvan logon
+    \color{tamktayta}\setlength\fboxsep{8pt}\setlength\fboxrule{1.5pt}%
+    \fcolorbox{tamktayta}{tamk@ilmpohja}{\parbox[t]{14cm}{\parindent\z@\parskip\z@\raggedright\setstretch{1.2}%
+      \fontsize{12}{16}\selectfont
+      \iftamk@tumma
+        {\bfseries PDF on oletuksena tumma.}\par
+        Palautatko tummana? Lisää optio \texttt{valmis}, niin tämä teksti
+        poistuu.\par
+        Palautatko vaaleana? Poista optio \texttt{tumma} tiedoston
+        \texttt{\jobname.tex} \texttt{\string\documentclass}-riviltä.\par
+      \else
+        {\bfseries Luonnos: työtä ei ole merkitty valmiiksi.}\par
+        Lisää optio \texttt{valmis} tiedoston \texttt{\jobname.tex}
+        \texttt{\string\documentclass}-riville, niin tämä teksti poistuu.\par
+      \fi}}%
+  \endgroup}
 
 \newcommand\tamk@kansiotsikot{%
   \vtop{\hsize=14cm\parindent\z@\parskip\z@\raggedright\setstretch{1}%
