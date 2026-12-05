@@ -171,16 +171,51 @@ Luokka on `tamk-raportti-2024`. Optiot yhdistetään pilkulla, esimerkiksi `\doc
 
 ## Uusi projekti
 
-Jokainen raportti on oma kansionsa, jossa on oma kopio tyylitiedostoista. Projekti kääntyy siis itsenäisesti eikä riipu tästä pohjasta.
+Jokainen raportti on oma kansionsa, jossa on oma kopio tyylitiedostoista. Projekti toimii siis itsenäisesti eikä automaattisesti riipu tästä pohjasta sen jälkeen kun projekti on kerran luotu.
 
-1. **Kerran:** aja alla oleva komento. Ensimmäisellä kerralla se luo tiedoston `omat-tiedot.tex` ja pysähtyy. Täytä siihen nimesi, tutkinto-ohjelmasi ja suuntautumisesi. Tiedosto ei mene versionhallintaan, ja sen sisältö kopioidaan jokaiseen uuteen projektiin.
-2. **Joka kerta:** VS Codessa tässä kansiossa *Ctrl+Shift+P → Tasks: Run Task → Uusi projekti*, tai päätteessä:
+Työkalu ajetaan VS Codessa, kun tämä pohjakansio on auki:
 
-   ```
-   powershell -ExecutionPolicy Bypass -File uusi-projekti.ps1 -Kohde D:\raportit\sähkötekniikan_perusteet\portfolio -Opintojakso "Sähkötekniikan perusteet" -Koodi XXXXXXXX
-   ```
+ *Ctrl+Shift+P → Tasks: Run Task → Uusi projekti*
 
-   Valinnaiset parametrit: `-Otsikko`, `-Tyyppi`, `-Opintojakso`, `-Koodi`. Uusi kansio aukeaa VS Codeen, ja `raportti.tex` kääntyy tallennettaessa tiedostoon `build/raportti.pdf`. Tekoälysivu, erityissanasto ja liitepohja ovat projektissa valmiina, ja ne otetaan käyttöön päätiedoston kommenttimerkit poistamalla.
+**Omien tietojen alustus:** (kun käytät työkalua ensimmäisen kerran)
+- Työkalu luo tiedoston `omat-tiedot.tex` ja pysähtyy.
+- Täytä tähän tiedostoon nimesi, tutkinto-ohjelmasi ja suuntautumisesi ja tallenna se.
+- Aja työkalu uudelleen. Tiedoston sisältö kopioituu tästä lähtien automaattisesti jokaisen uuden projektin tietolohkoon.
+
+*(Tiedosto ei mene versionhallintaan. Se pysyy ainoastaan paikallisena tiedostona.)*
+
+**Uuden projektin luonti:**
+- Työkalu kysyy järjestyksessä:
+  - **kansio**, johon projekti luodaan, esimerkiksi `D:\raportit\sähkötekniikan_perusteet\portfolio`. Kansio ei saa olla olemassa, tai sen on oltava tyhjä.
+  - **tyyppi**: *raportti* tai *opinnäytetyö* (ks. *Opinnäytetyö*).
+  - **GitHub-repo**: *ei* tai *kyllä* (ks. *GitHub-repo*).
+  - **jäsenet**: GitHub-käyttäjät, jotka kutsutaan repoon. Jätä tyhjäksi, jos repoa ei luoda tai sitä ei jaeta muille.
+- Uusi kansio aukeaa VS Codeen, ja `raportti.tex` aukeaa automaattisesti. Tallennus kääntää sen tiedostoon `build/raportti.pdf`.
+- Täytä päätiedoston tietolohko (ks. *Tietolohko*). Omat tietosi ovat siinä jo valmiina.
+- Tekoälysivu, erityissanasto ja liitepohja ovat raportissa valmiina mutta kommentoituina. Ne otetaan käyttöön päätiedoston kommenttimerkit poistamalla.
+
+Saman voi tehdä myös päätteessä. Ainoa pakollinen valitsin on `-Kohde`:
+
+```
+powershell -ExecutionPolicy Bypass -File uusi-projekti.ps1 -Kohde D:\raportit\sähkötekniikan_perusteet\portfolio
+```
+
+- `-Opinnaytetyo`: opinnäytetyöprojekti (ks. *Opinnäytetyö*).
+- `-GitHub`: projektista tehdään yksityinen GitHub-repo (ks. *GitHub-repo*).
+- `-Jasenet kayttaja1,kayttaja2`: kutsuu GitHub-käyttäjät repoon. Vaatii valitsimen `-GitHub`.
+
+### GitHub-repo
+
+Valitsimella `-GitHub` (VS Coden tehtävässä *kyllä*) skripti tekee kansiosta git-repon ja luo siitä **yksityisen** GitHub-repon. Valitsimella `-Jasenet` repo jaetaan muille, esimerkiksi ryhmätyön jäsenille:
+
+```
+powershell -ExecutionPolicy Bypass -File uusi-projekti.ps1 -Kohde D:\raportit\sähkötekniikan_perusteet\labra_1 -GitHub -Jasenet kayttaja1,kayttaja2
+```
+
+- Jokainen projekti on oma repo, joten kukin näkee vain ne raportit, joihin hänet on kutsuttu.
+- Jos tekijöitä on useita, lisää muiden `\tekija`-rivit päätiedostoon.
+- Edellyttää GitHub CLI:tä. Asenna ja kirjaudu kerran: `winget install GitHub.cli` ja `gh auth login`.
+- Käyttäjän voi lisätä myöhemmin GitHubissa: *Settings → Collaborators → Add people*.
 
 ## Opinnäytetyö
 
@@ -196,7 +231,6 @@ Projekti on muuten samanlainen kuin raportti, mutta:
 - Kansilehdellä lukee tyypin ja opintojakson sijaan OPINNÄYTETYÖ.
 - Kansiossa `alku/` ovat lisäksi tiivistelmä (`tiivistelma.tex`) ja abstract (`abstract.tex`). Niihin kirjoitetaan vain teksti, ja otsikkotiedot tulevat tietolohkosta. Tekoälysivu ja erityissanasto ovat päätiedostossa valmiina.
 - Tiivistelmän sivumäärä ja liitteiden sivumäärä lasketaan automaattisesti. Ne ovat oikein toisesta käännöksestä alkaen, ja latexmk hoitaa tämän itse.
-- Valitsimia `-Tyyppi`, `-Opintojakso` ja `-Koodi` ei käytetä. `-Otsikko` ja `-GitHub` toimivat.
 
 Opinnäytetyön tietolohkon lisäkomennot:
 
@@ -207,22 +241,7 @@ Opinnäytetyön tietolohkon lisäkomennot:
 
 Nämä komennot ja ympäristöt `tiivistelma` ja `abstract` toimivat vain optiolla `opinnaytetyo`. Ilman sitä niistä tulee selkeä virheilmoitus. Pohjan kansiossa `opinnaytetyo/` ovat opinnäytetyön päätiedosto, tiivistelmä ja abstract, ja luokan opinnäytetyöosat ovat tiedostossa `tyyli/tamk-opinnaytetyo.clo`.
 
-## Ryhmätyö ja tyylin päivitys
-
-### Ryhmätyö
-
-Lisää uutta projektia luodessa valitsin `-GitHub` (VS Coden tehtävässä *kyllä*). Skripti tekee kansiosta git-repon, luo siitä **yksityisen** GitHub-repon ja kutsuu jäsenet:
-
-```
-powershell -ExecutionPolicy Bypass -File uusi-projekti.ps1 -Kohde D:\raportit\sähkötekniikan_perusteet\labra_1 -GitHub -Jasenet kayttaja1,kayttaja2
-```
-
-- Jokainen projekti on oma repo, joten kukin ryhmä näkee vain oman raporttinsa.
-- Lisää muiden tekijöiden `\tekija`-rivit itse päätiedostoon.
-- Edellyttää GitHub CLI:tä. Asenna ja kirjaudu kerran: `winget install GitHub.cli` ja `gh auth login`.
-- Myöhemmin jäsenen voi lisätä GitHubissa: *Settings → Collaborators → Add people*.
-
-### Tyylin päivittäminen projekteihin
+## Tyylin päivittäminen projekteihin
 
 Uudet ominaisuudet (esimerkiksi uusi kuvatyyppi) lisätään tämän pohjan tiedostoon `tyyli/tamk-raportti-2024.cls` (opinnäytetyön osat tiedostoon `tyyli/tamk-opinnaytetyo.clo`). Nosta samalla `\ProvidesClass`-rivin versionumeroa. Päivitys viedään projekteihin komennolla:
 
@@ -230,7 +249,7 @@ Uudet ominaisuudet (esimerkiksi uusi kuvatyyppi) lisätään tämän pohjan tied
 powershell -ExecutionPolicy Bypass -File paivita-tyyli.ps1 D:\raportit\*
 ```
 
-tai tehtävällä *Päivitä tyyli projekteihin*. Skripti korvaa kunkin projektin `tyyli/`-kansion ja tulostaa version vanha → uusi. Se ei koske muihin tiedostoihin, ja kansiot, jotka eivät ole projekteja, ohitetaan. Projekti, jota ei päivitetä, kääntyy edelleen vanhalla tyylillä. Ryhmätyössä päivitys commitoidaan ja pushataan kuten muutkin muutokset.
+tai tehtävällä *Päivitä tyyli projekteihin*. Skripti korvaa kunkin projektin `tyyli/`-kansion ja tulostaa version vanha → uusi. Se ei koske muihin tiedostoihin, ja kansiot, jotka eivät ole projekteja, ohitetaan. Projekti, jota ei päivitetä, kääntyy edelleen vanhalla tyylillä. Jos projekti on GitHub-repo, päivitys commitoidaan ja pushataan kuten muutkin muutokset.
 
 ## Git
 

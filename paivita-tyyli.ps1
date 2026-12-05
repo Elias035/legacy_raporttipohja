@@ -5,7 +5,8 @@
 .DESCRIPTION
   Korvaa kunkin projektin tyyli/-kansion tämän pohjan versiolla. Muihin
   tiedostoihin ei kosketa. Kansiot, joissa ei ole tyyli/tamk-raportti-2024.cls:ää,
-  ohitetaan. Ryhmätyössä muutos commitoidaan ja pushataan kuten muutkin.
+  ohitetaan. Jos projekti on GitHub-repo, muutos commitoidaan ja pushataan
+  kuten muutkin.
 
 .EXAMPLE
   .\paivita-tyyli.ps1 D:\raportit\*

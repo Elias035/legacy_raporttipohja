@@ -12,11 +12,11 @@
   Tyylin päivitys myöhemmin: paivita-tyyli.ps1.
 
 .EXAMPLE
-  .\uusi-projekti.ps1 -Kohde D:\raportit\sähkötekniikan_perusteet\portfolio -Opintojakso "Sähkötekniikan perusteet" -Koodi XXXXXXXX
+  .\uusi-projekti.ps1 -Kohde D:\raportit\sähkötekniikan_perusteet\portfolio
 
 .EXAMPLE
   .\uusi-projekti.ps1 -Kohde D:\raportit\sähkötekniikan_perusteet\labra_1 -GitHub -Jasenet kayttaja1,kayttaja2
-  Luo lisäksi yksityisen GitHub-repon ja kutsuu jäsenet siihen.
+  Luo lisäksi yksityisen GitHub-repon ja kutsuu käyttäjät siihen.
 
 .EXAMPLE
   .\uusi-projekti.ps1 -Kohde D:\raportit\opinnaytetyo -Opinnaytetyo -GitHub
@@ -25,10 +25,6 @@
 param(
   [Parameter(Mandatory = $true)][string]$Kohde,
   [switch]$Opinnaytetyo,
-  [string]$Otsikko,
-  [string]$Tyyppi,
-  [string]$Opintojakso,
-  [string]$Koodi,
   [switch]$GitHub,
   [string[]]$Jasenet
 )
@@ -54,9 +50,6 @@ function Lopeta([string]$viesti) {
 $jasenlista = @($Jasenet | ForEach-Object { $_ -split '[,\s]+' } | Where-Object { $_ })
 if ($jasenlista.Count -gt 0 -and -not $GitHub) {
   Lopeta "-Jasenet vaatii myös valitsimen -GitHub."
-}
-if ($Opinnaytetyo -and ($Tyyppi -or $Opintojakso -or $PSBoundParameters.ContainsKey('Koodi'))) {
-  Write-Host "Opinnäytetyössä ei ole tyyppiä eikä opintojaksoa: -Tyyppi, -Opintojakso ja -Koodi ohitetaan." -ForegroundColor Yellow
 }
 
 # ------------------------------------------------------------ tarkistukset
@@ -148,22 +141,6 @@ $loppu = $loppu + $loppuMerkki.Length + 1   # rivinvaihto mukaan
 $omatRivit = ((Lue-Teksti $omat) -replace "`r`n", "`n").Split("`n") |
   Where-Object { $_.Trim() -ne '' -and -not $_.TrimStart().StartsWith('%') }
 $tex = $tex.Substring(0, $alku) + (($omatRivit -join "`n") + "`n") + $tex.Substring($loppu)
-
-if ($Otsikko) {
-  $tex = $tex.Replace('\otsikko{\tayta{Raportin nimi}}', "\otsikko{$Otsikko}")
-  $tex = $tex.Replace('\otsikko{\tayta{Opinnäytetyön nimi}}', "\otsikko{$Otsikko}")
-}
-if (-not $Opinnaytetyo) {
-  if ($Tyyppi) {
-    $tex = $tex.Replace('\tyyppi{Raportti}', "\tyyppi{$Tyyppi}")
-  }
-  if ($Opintojakso) {
-    $tex = $tex.Replace('\opintojakso{\tayta{Opintojakson nimi}}', "\opintojakso{$Opintojakso}")
-  }
-  if ($PSBoundParameters.ContainsKey('Koodi')) {
-    $tex = $tex.Replace('{\tayta{KOODI}}', "{$Koodi}")
-  }
-}
 Kirjoita-Teksti (Join-Path $Kohde $paa) $tex
 
 $laji = if ($Opinnaytetyo) { 'Opinnäytetyöprojekti' } else { 'Raporttiprojekti' }
@@ -177,7 +154,6 @@ if ($GitHub) {
     git init -q -b main
     git add -A
     $viesti = if ($Opinnaytetyo) { 'Uusi opinnäytetyö' } else { 'Uusi raportti' }
-    if ($Otsikko) { $viesti = "${viesti}: $Otsikko" }
     git commit -q -m $viesti
     if ($LASTEXITCODE -ne 0) { Lopeta "git commit epäonnistui." }
 

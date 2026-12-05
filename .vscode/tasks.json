@@ -74,7 +74,7 @@
     {
       "id": "jasenet",
       "type": "promptString",
-      "description": "Ryhmän jäsenet GitHub-käyttäjäniminä pilkulla eroteltuna (tyhjä = ei ketään)",
+      "description": "GitHub-käyttäjät, jotka kutsutaan repoon, pilkulla eroteltuina (tyhjä = ei ketään; vaatii GitHub-repon)",
       "default": ""
     },
     {
