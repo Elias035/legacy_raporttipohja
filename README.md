@@ -116,6 +116,7 @@ Kirjoita tavallista LaTeXia. Pohja muotoilee tekstin TAMKin ohjeiden mukaiseksi.
     \label{kuvio:kaavio}
   \end{kuvio}
   ```
+  **Tumma versio kuvasta:** tallenna samaan kansioon tiedosto, jonka nimen loppuun on lisätty `-tumma`, esimerkiksi `kaavio-tumma.png`. Optiolla `tumma` sitä käytetään automaattisesti. Ilman optiota käytetään alkuperäistä kuvaa. Jos tummaa versiota ei ole, alkuperäinen kuva näkyy molemmissa tiloissa.
 - **Ohjelmakoodi:** `koodi`-ympäristö (KOODI 1.), jonka sisällä on `lstlisting` tai `\lstinputlisting`. Lyhyt koodi tekstin seassa kirjoitetaan komennolla `\lstinline{…}`.
 - **Yhtälöt:** `equation` tuottaa numeroidun yhtälön ja `equation*` numeroimattoman. Luvut ja yksiköt kirjoitetaan `siunitx`-paketin komennoilla `\qty{22.5}{\volt}` ja `\num{1234.5}`. Lähteeseen kirjoitetaan aina desimaalipiste, ja pohja tulostaa pilkun. Pystyt d, e ja i: `\dd`, `\ee`, `\ii`.
 - **Erityissanasto:** tiedostossa `alku/lyhenteet.tex` on ympäristö `\begin{lyhenteet}{Erityissanasto}` tai `{Lyhenteet ja termit}`, jonka sisällä kukin termi kirjoitetaan muodossa `\item[lyhenne] selitys`. Raportissa sanasto otetaan käyttöön poistamalla päätiedoston rivin `\include{alku/lyhenteet}` kommenttimerkki. Opinnäytetyössä rivi on valmiina; jos sanastoa ei tarvita, poista tiedosto ja sen `\include`-rivi.
@@ -165,7 +166,7 @@ Luokka on `tamk-raportti-2024`. Optiot yhdistetään pilkulla, esimerkiksi `\doc
 
 - `opinnaytetyo`: opinnäytetyö (ks. *Opinnäytetyö*). Opinnäytetyöprojektissa optio on valmiina.
 - `desimaalipiste` tulostaa desimaalipisteen pilkun sijaan, esimerkiksi tekniikan aloilla.
-- `tumma`: vaalea teksti tummanharmaalla pohjalla, eikä kansilehdellä ole logoja. Raporttipohjassa optio on oletuksena päällä. Vaalean PDF:n saat poistamalla sen. Valkoisella pohjalla olevat kuvat jäävät valkoisiksi.
+- `tumma`: vaalea teksti tummanharmaalla pohjalla. Kansilehden logo ja taustatunnus ovat tummaan sopivissa väreissä. Tumman PDF:n voi myös palauttaa. Raporttipohjassa optio on oletuksena päällä. Vaalean PDF:n saat poistamalla sen. Omille kuville voi tehdä tummat versiot (ks. *Kuvat*). Muuten valkoisella pohjalla olevat kuvat jäävät valkoisiksi.
 - `valmis`: lopullinen versio. Ilman tätä optiota kansilehdellä on punainen luonnosilmoitus. Optio poistaa ilmoituksen, ja jäljellä olevat `\tayta`-kohdat ovat virheitä (ks. *Täytettävät kohdat*). Jos myös `tumma` on päällä, PDF pysyy tummana ja käännös varoittaa siitä.
 - **Saavutettava (tagattu) PDF:** poista päätiedoston ensimmäiseltä riviltä `\DocumentMetadata{…}` kommenttimerkki. Rivin on oltava ennen `\documentclass`-riviä. Toiminto on LaTeXin uusi ja kokeellinen ominaisuus. Muista silloin myös kuvien `alt`-tekstit.
 

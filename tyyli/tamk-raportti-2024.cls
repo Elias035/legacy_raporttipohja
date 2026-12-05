@@ -100,11 +100,13 @@
 \emergencystretch=1.5em
 
 \RequirePackage{xcolor}
+% tamkviola: otsikko ja logo, tamkkansitunnus: kansilehden iso taustatunnus
 \iftamk@tumma
-  % Tumma luonnostila: vaalea teksti tummanharmaalla pohjalla.
+  % Tumma ulkoasu: vaalea teksti tummanharmaalla pohjalla.
   \definecolor{tamkpohja}{HTML}{1E1E1E}
   \definecolor{tamkperus}{HTML}{E8E8E8}
   \definecolor{tamkviola}{HTML}{C9A2FF}
+  \colorlet{tamkkansitunnus}{tamkviola!22!tamkpohja}
   \definecolor{tamkteksti}{HTML}{E8E8E8}
   \definecolor{tamkkoodi}{HTML}{2B2B2B}
   \colorlet{tamkkoodiharmaa}{white!55!black}
@@ -113,7 +115,9 @@
   \pagecolor{tamkpohja}
   \color{tamkperus}
 \else
+  \definecolor{tamkpohja}{HTML}{FFFFFF}
   \definecolor{tamkviola}{HTML}{4E008E}
+  \definecolor{tamkkansitunnus}{HTML}{C3B6D9}
   \definecolor{tamkteksti}{HTML}{171717}
   \definecolor{tamkkoodi}{HTML}{F3F3F3}
   \colorlet{tamkkoodiharmaa}{black!60}
@@ -149,6 +153,37 @@
 
 \RequirePackage{graphicx}
 \graphicspath{{kuvat/}}
+
+% Tummat kuvaversiot: optiolla tumma \includegraphics{kaavio} käyttää
+% tiedostoa kaavio-tumma (.pdf, .png, .jpg, ...), jos sellainen on olemassa.
+% Muuten käytetään alkuperäistä kuvaa.
+\newif\iftamk@loytyi  % ehdon ulkopuolella, jotta ohitettu haara pysyy tasapainossa
+\iftamk@tumma
+  \newcommand\tamk@tummaversio[1]{%
+    \gdef\tamk@kuva{#1}%
+    \begingroup
+      \filename@parse{#1}%
+      \ifx\Ginput@path\@undefined\else\let\input@path\Ginput@path\fi
+      \edef\tamk@pohja{\filename@area\filename@base-tumma}%
+      \global\tamk@loytyifalse
+      \ifx\filename@ext\relax
+        \@for\tamk@e:=\Gin@extensions\do{%
+          \iftamk@loytyi\else
+            \IfFileExists{\tamk@pohja\tamk@e}%
+              {\xdef\tamk@kuva{\tamk@pohja\tamk@e}\global\tamk@loytyitrue}{}%
+          \fi}%
+      \else
+        \IfFileExists{\tamk@pohja.\filename@ext}%
+          {\xdef\tamk@kuva{\tamk@pohja.\filename@ext}}{}%
+      \fi
+    \endgroup}
+  \NewCommandCopy\tamk@includegraphics\includegraphics
+  \RenewDocumentCommand\includegraphics{s O{} m}{%
+    \tamk@tummaversio{#3}%
+    \IfBooleanTF{#1}%
+      {\tamk@includegraphics*[#2]{\tamk@kuva}}%
+      {\tamk@includegraphics[#2]{\tamk@kuva}}}
+\fi
 \RequirePackage{eso-pic}
 \RequirePackage{pict2e}
 \RequirePackage{refcount}
@@ -328,15 +363,19 @@
 \counterwithout{equation}{chapter}
 
 % ---------------------------------------------------------------------------
-% Kansilehti (taustakuva ja tekstien paikat Word-pohjan mukaan)
+% Kansilehti (taustakuva ja tekstien paikat Word-pohjan mukaan).
+% tamk-kansi.pdf on läpinäkyvä ja väritön: sivu 1 logo, sivu 2 taustatunnus.
+% Värit tulevat väreistä tamkviola ja tamkkansitunnus.
 % ---------------------------------------------------------------------------
+\newcommand\tamk@kansikuva[2]{% #1 sivu, #2 väri
+  {\color{#2}\includegraphics[page=#1,width=\paperwidth,height=\paperheight]%
+    {tamk-kansi.pdf}}}
 \newcommand\kansilehti{%
   \clearpage
   \thispagestyle{empty}%
-  \iftamk@tumma\else  % tummassa tilassa ei kansikuvaa (valkoinen pohja)
-    \AddToShipoutPictureBG*{\AtPageLowerLeft{%
-      \includegraphics[width=\paperwidth,height=\paperheight]{tamk-kansi.pdf}}}%
-  \fi
+  \AddToShipoutPictureBG*{\AtPageLowerLeft{%
+    \tamk@kansikuva{2}{tamkkansitunnus}}\AtPageLowerLeft{%
+    \tamk@kansikuva{1}{tamkviola}}}%
   \AddToShipoutPictureFG*{\AtPageUpperLeft{%
     \put(\LenToUnit{3cm},\LenToUnit{-477.8pt}){\tamk@kansiotsikot}%
     \put(\LenToUnit{3cm},\LenToUnit{-651.8pt}){\tamk@kansialaosa}}}%
@@ -350,10 +389,9 @@
 % Kansilehden punainen ilmoitus ilman optiota valmis
 \newcommand\tamk@luonnosilmoitus{%
   \begingroup
-    \iftamk@tumma\colorlet{tamk@ilmpohja}{tamkpohja}\else
-      \colorlet{tamk@ilmpohja}{white}\fi  % peittää kansikuvan logon
     \color{tamktayta}\setlength\fboxsep{8pt}\setlength\fboxrule{1.5pt}%
-    \fcolorbox{tamktayta}{tamk@ilmpohja}{\parbox[t]{14cm}{\parindent\z@\parskip\z@\raggedright\setstretch{1.2}%
+    \fcolorbox{tamktayta}{tamkpohja}{% pohja peittää taustatunnuksen
+\parbox[t]{14cm}{\parindent\z@\parskip\z@\raggedright\setstretch{1.2}%
       \fontsize{12}{16}\selectfont
       \iftamk@tumma
         {\bfseries PDF on oletuksena tumma.}\par
